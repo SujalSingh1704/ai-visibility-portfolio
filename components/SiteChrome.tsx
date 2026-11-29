@@ -19,7 +19,7 @@ export function SiteHeader() {
         <Link href="/" className="text-[0.95rem] font-semibold tracking-tight">
           {profile.name}
         </Link>
-        <ul className="no-scrollbar col-span-2 row-start-2 -mx-1 flex gap-x-5 overflow-x-auto px-1 text-sm text-muted md:col-span-1 md:row-start-1 md:justify-end">
+        <ul className="no-scrollbar col-span-2 row-start-2 -mx-1 flex gap-x-5 overflow-x-auto px-1 text-sm text-muted md:col-span-1 md:col-start-2 md:row-start-1 md:justify-end">
           {NAV.map((n) => (
             <li key={n.href} className="shrink-0">
               <Link href={n.href} className="transition-colors hover:text-fg">
