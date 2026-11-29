@@ -18,7 +18,7 @@ const PIPELINE: { label: string; kind: "gov" | "tool" | "agent"; note: string }[
   { label: "Extractor", kind: "tool", note: "HTML → typed PageFacts (60+ fields)" },
   { label: "37 checks", kind: "tool", note: "Deterministic base score per pillar" },
   { label: "Orchestrator", kind: "agent", note: "Page type, intent, target queries, focus per pillar" },
-  { label: "SEO · GEO · AEO · SXO", kind: "agent", note: "Four specialists in parallel" },
+  { label: "SEO · GEO · AEO (ADO) · SXO (SCO)", kind: "agent", note: "Four specialists in parallel" },
   { label: "Optimiser ∥ Critic", kind: "agent", note: "Fixes drafted while findings are verified" },
   { label: "Output gate", kind: "gov", note: "Evidence, spam policy, guarantees, PII, score bounds, JSON-LD" },
   { label: "Report + audit log", kind: "tool", note: "Scores, findings, fixes, trace; logged with rulebook hash" },
@@ -34,8 +34,8 @@ const ROSTER = [
   ["Orchestrator", "LLM", "Page summary", "AuditPlan: page type, intent, target queries, focus per pillar"],
   ["SEO agent", "LLM", "PageFacts + plan + SEO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
   ["GEO agent", "LLM", "PageFacts + plan + GEO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
-  ["AEO agent", "LLM", "PageFacts + plan + AEO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
-  ["SXO agent", "LLM", "PageFacts + plan + SXO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
+  ["AEO agent (ADO)", "LLM", "PageFacts + plan + AEO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
+  ["SXO agent (SCO)", "LLM", "PageFacts + plan + SXO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
   ["Content optimiser", "LLM", "Top issues + PageFacts", "Title, meta description, answer block, 3 FAQs, JSON-LD"],
   ["Critic", "LLM", "All findings + PageFacts", "Keep/drop with reasons, priorities (cannot drop measured checks)"],
   ["Governance engine", "Code", "Rulebook + stage context", "Verdict: passed, blocking and warning rules"],
@@ -50,6 +50,11 @@ export default function ArchitecturePage() {
           Visibility Lab has three layers: a <strong>governance layer</strong> that reads the rulebook and authorises
           every step, a <strong>tool layer</strong> of deterministic code that is the only part allowed to touch the
           network, and an <strong>agent layer</strong> of seven AI agents (open-weight gpt-oss models served by Groq) with typed inputs and outputs.
+        </p>
+        <p>
+          The four pillars map to the assignment brief as follows: SEO and GEO as named, <strong>ADO</strong> through the
+          AEO agent (Answer Engine Optimisation) and <strong>SCO</strong> through the SXO agent (Search Experience
+          Optimisation).
         </p>
       </PageIntro>
 

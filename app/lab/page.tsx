@@ -27,6 +27,10 @@ export default function LabPage() {
           and checks your request against it. Then 37 deterministic checks and seven AI agents analyse the page. You can
           watch every rule and agent below, live.
         </p>
+        <p className="mt-3 max-w-3xl text-sm text-muted">
+          Assignment terms: ADO is covered by the AEO agent (Answer Engine Optimisation) and SCO by the SXO agent
+          (Search Experience Optimisation).
+        </p>
       </div>
 
       <LabClient siteUrl={siteUrl()} />
