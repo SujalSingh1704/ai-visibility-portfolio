@@ -169,14 +169,15 @@ export default function ArchitecturePage() {
             link in fifty is tolerated.
           </li>
           <li>
-            <strong>Bot checks are refused, not scored.</strong> Amazon answers automated requests with HTTP 202 and a 2 KB
-            challenge page. Visibility Lab now stops with an explanation instead of scoring that page.
+            <strong>Bot checks are refused, not scored.</strong> From some networks Amazon answers automated requests with
+            HTTP 202 and a 2 KB challenge page. Visibility Lab now stops with an explanation instead of scoring that page.
           </li>
         </ul>
         <p>
           With these rules the leaders&apos; pages score 89–98 overall (HubSpot&apos;s GEO article 98, Walmart&apos;s
-          and HubSpot&apos;s home pages 94, Gainframe&apos;s 89). Google&apos;s home page stays low at 46 because it is a
-          search box with almost no content, which is accurate.
+          and HubSpot&apos;s home pages 94, Gainframe&apos;s 89). Two stay low for real reasons: Google&apos;s home page (46)
+          is a search box with almost no content, and Amazon&apos;s (39) blocks every AI crawler in robots.txt and has no
+          structured data — a deliberate choice that costs GEO, ADO and SCO points.
         </p>
 
         <h2>Which technologies are used?</h2>

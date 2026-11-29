@@ -193,10 +193,12 @@ plus Gainframe's GEO case study, HubSpot's GEO article and Google's SEO Starter 
 | llms.txt only on HubSpot; potentialAction only on Walmart; sameAs missing on several | ADO-01, ADO-05, SCO-04 weight 1, severity low |
 | `WebSite` used as the page-level type (Walmart, Google) | SCO-03 accepts WebSite and other page types |
 | One unnamed link on Walmart and HubSpot | ADO-07 tolerates up to 2% unnamed links |
-| Amazon answers HTTP 202 with a 2 KB bot check | Any non-200 success, or a page with no title, heading or text, stops the audit with an explanation instead of a score |
+| From some networks Amazon answers HTTP 202 with a 2 KB bot check | Any non-200 success, or a page with no title, heading or text, stops the audit with an explanation instead of a score |
 
-Result: Walmart 94, HubSpot 94, Gainframe 89, HubSpot GEO article 98, Gainframe case study 89; Google's home page
-(a search box) 46; Amazon refused. The same rules score this site's home page 98.
+Result: Walmart 94, HubSpot 94, Gainframe 89, HubSpot GEO article 98, Gainframe case study 89. Google's home page
+(a search box) scores 46. Amazon is refused where it serves its bot check; from Vercel it serves the real page, which
+scores 39 because Amazon blocks every AI crawler in robots.txt and has no structured data. The same rules score this
+site's home page 98.
 
 ---
 
