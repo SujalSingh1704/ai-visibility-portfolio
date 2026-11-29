@@ -204,7 +204,18 @@ export function extractFacts(input: {
   });
 
   const paragraphs = root.find("p").toArray().map((p) => $(p).text().replace(/\s+/g, " ").trim()).filter(Boolean);
-  const sentences = text.split(/[.!?]+\s/).filter((s) => words(s).length > 2);
+  // The opening summary is the first real paragraph, not a short label, byline or caption.
+  const firstParagraph = paragraphs.find((p) => words(p).length >= 8) ?? paragraphs[0] ?? "";
+  // Readability is measured on prose only (paragraphs and list items). Navigation, buttons and
+  // card titles have no full stops and would otherwise read as one enormous sentence.
+  const proseBlocks = root
+    .find("p, li")
+    .toArray()
+    .map((el) => $(el).text().replace(/\s+/g, " ").trim())
+    .filter((t) => words(t).length >= 5)
+    .map((t) => (/[.!?:]$/.test(t) ? t : `${t}.`));
+  const prose = proseBlocks.length ? proseBlocks.join(" ") : text;
+  const sentences = prose.split(/[.!?]+\s/).filter((s) => words(s).length > 2);
 
   let internal = 0;
   let external = 0;
@@ -272,9 +283,9 @@ export function extractFacts(input: {
     headingSkips,
     wordCount: ws.length,
     paragraphCount: paragraphs.length,
-    firstParagraphWords: paragraphs[0] ? words(paragraphs[0]).length : 0,
-    avgSentenceWords: sentences.length ? Math.round(ws.length / sentences.length) : 0,
-    readability: fleschReadingEase(text),
+    firstParagraphWords: words(firstParagraph).length,
+    avgSentenceWords: sentences.length ? Math.round(words(prose).length / sentences.length) : 0,
+    readability: fleschReadingEase(prose),
     questionHeadings: questionHeadings.slice(0, 30),
     answerBlocks,
     definitionSentences: (text.match(DEFINITION) ?? []).length,

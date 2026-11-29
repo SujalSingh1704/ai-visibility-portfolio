@@ -17,7 +17,7 @@ export default function LabPage() {
   return (
     <>
       <div className="mb-8">
-        <p className="mb-2 text-sm font-medium uppercase tracking-wider text-accent">Visibility Lab</p>
+        <div className="mb-2 text-sm font-medium uppercase tracking-wider text-accent">Visibility Lab</div>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Audit any page for SEO, GEO, AEO and SXO</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
           Visibility Lab is a governed multi-agent AI auditor. Before anything runs it reads the{" "}

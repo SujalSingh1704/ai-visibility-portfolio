@@ -1,0 +1,16 @@
+
+▶ Governance preflight: reading governance/rulebook.yaml
+  Rulebook v1.1.0 · sha256 4b5c278092c35977…
+  ✓ Approved by Sujal on 2026-11-29; review due 2027-02-27
+  Regenerated governance/RULEBOOK.md
+
+Content rules
+  ✓ pass  CONTENT-01 Articles cite at least 2 sources
+  ✓ pass  CONTENT-02 Articles answer questions directly
+  ✓ pass  CONTENT-03 Articles include an FAQ
+  ✕ BLOCK  CONTENT-04 Content descriptions are 70–160 characters
+              Descriptions outside 70–160 chars: project:visibility-lab (10)
+  ✓ pass  CONTENT-05 Profile placeholders replaced
+  4/5 passed, 1 blocking, 0 warning(s)
+
+✕ Content rules failed — fix the items above before building.

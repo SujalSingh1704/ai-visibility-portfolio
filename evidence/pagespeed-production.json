@@ -1,0 +1,16 @@
+{
+  "testedAt": "2026-11-29T07:37:00Z",
+  "tool": "Google PageSpeed Insights (pagespeed.web.dev), Lighthouse 13.6.0",
+  "url": "https://sujal-kumar-singh.vercel.app/",
+  "mobile": {
+    "report": "https://pagespeed.web.dev/analysis/https-sujal-kumar-singh-vercel-app/nvywdw9t39m4mbm3hjrgy9?form_factor=mobile",
+    "device": "Emulated Moto G Power, Slow 4G throttling",
+    "scores": { "performance": 100, "accessibility": 100, "bestPractices": 100, "seo": 100, "agenticBrowsing": "3/3" },
+    "metrics": { "FCP": "1.1 s", "LCP": "1.1 s", "TBT": "20 ms", "CLS": 0, "SpeedIndex": "2.6 s" }
+  },
+  "desktop": {
+    "report": "https://pagespeed.web.dev/analysis/https-sujal-kumar-singh-vercel-app/maq5fe4xkwlemvv1m8e8bm?form_factor=desktop",
+    "scores": { "performance": 100, "accessibility": 100, "bestPractices": 100, "seo": 100, "agenticBrowsing": "3/3" },
+    "metrics": { "FCP": "0.2 s", "LCP": "0.2 s", "TBT": "10 ms", "CLS": 0, "SpeedIndex": "0.5 s" }
+  }
+}

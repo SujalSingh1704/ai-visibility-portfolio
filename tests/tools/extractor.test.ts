@@ -58,6 +58,20 @@ describe("extractor + deterministic checks", () => {
     expect(poor.findings.map((x) => x.id)).toEqual(expect.arrayContaining(["SEO-01", "SEO-03", "SEO-08", "SXO-01"]));
   });
 
+  it("skips short labels when finding the opening summary, and scores readability on prose only", () => {
+    const html = `<html lang="en"><head><title>t</title></head><body><main>
+      <p>DATA ANALYST &amp; AI ENGINEER</p>
+      <h1>Jane Doe</h1>
+      <p>Jane Doe is a data engineer who builds reliable pipelines. She works with Python and Spark. Her dashboards help teams decide quickly.</p>
+      <ul><li>Projects</li><li>Insights</li><li>Lab</li></ul>
+      <div>See projects Contact me Featured project What does this site demonstrate</div>
+    </main></body></html>`;
+    const f = facts(html);
+    expect(f.firstParagraphWords).toBeGreaterThanOrEqual(20);
+    expect(f.readability).toBeGreaterThan(40);
+    expect(f.avgSentenceWords).toBeLessThan(15);
+  });
+
   it("gives every finding a real evidence field", () => {
     const f = facts(POOR_HTML);
     for (const finding of runHeuristics(f).findings) {

@@ -4,6 +4,8 @@ A personal portfolio that is itself a working example of **SEO, GEO, AEO and SXO
 **Visibility Lab**: a **governed multi-agent AI auditor**. Paste any URL and seven AI agents (gpt-oss models on Groq)
 audit it, but only after a machine-readable **rulebook** has been read, validated and checked.
 
+**Live site:** https://sujal-kumar-singh.vercel.app · **Lab:** https://sujal-kumar-singh.vercel.app/lab · **Governance:** https://sujal-kumar-singh.vercel.app/governance
+
 - Plan and design rationale: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
 - What only you can do: [HUMAN_TODO.md](HUMAN_TODO.md)
 - Rulebook: [governance/rulebook.yaml](governance/rulebook.yaml), with a readable copy in [governance/RULEBOOK.md](governance/RULEBOOK.md) (generated)
@@ -30,7 +32,7 @@ until the rulebook is approved by its owner (see HUMAN_TODO.md).
 |---|---|
 | `npm run dev` | Development server |
 | `npm run build` | **Governed build**: rulebook + content preflight → `next build` → start the site and crawl it against the site rules. Any blocking failure stops the deploy. |
-| `npm test` | 81 Vitest tests: rulebook loader, SSRF guard, robots parser, extractor, output, content and site rules, end-to-end pipeline with a fake model |
+| `npm test` | 82 Vitest tests: rulebook loader, SSRF guard, robots parser, extractor, output, content and site rules, end-to-end pipeline with a fake model |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run governance:check` | Preflight only (also regenerates `governance/RULEBOOK.md`) |
 | `npm run governance:site -- https://your-site.vercel.app` | Run the site rules against a deployed copy |

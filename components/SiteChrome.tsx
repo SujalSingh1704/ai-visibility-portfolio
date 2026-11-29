@@ -71,7 +71,7 @@ export function SiteFooter() {
 export function PageIntro({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: React.ReactNode }) {
   return (
     <div className="mb-10">
-      {eyebrow ? <p className="mb-2 text-sm font-medium uppercase tracking-wider text-accent">{eyebrow}</p> : null}
+      {eyebrow ? <div className="mb-2 text-sm font-medium uppercase tracking-wider text-accent">{eyebrow}</div> : null}
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
       {children ? <div className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{children}</div> : null}
     </div>

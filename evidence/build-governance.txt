@@ -1,0 +1,91 @@
+
+> ai-visibility-portfolio@1.0.0 build
+> tsx scripts/governance-preflight.ts && next build && tsx scripts/governance-postbuild.ts
+
+
+▶ Governance preflight: reading governance/rulebook.yaml
+  Rulebook v1.1.0 · sha256 4b5c278092c35977…
+  ✓ Approved by Sujal on 2026-11-29; review due 2027-02-27
+  Regenerated governance/RULEBOOK.md
+
+Content rules
+  ✓ pass  CONTENT-01 Articles cite at least 2 sources
+  ✓ pass  CONTENT-02 Articles answer questions directly
+  ✓ pass  CONTENT-03 Articles include an FAQ
+  ✓ pass  CONTENT-04 Content descriptions are 70–160 characters
+  ✓ pass  CONTENT-05 Profile placeholders replaced
+  5/5 passed, 0 blocking, 0 warning(s)
+
+✓ Preflight passed
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 182ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.0s
+  Running TypeScript ...
+  Finished TypeScript in 6.0s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/24) ...
+  Generating static pages using 15 workers (6/24) 
+  Generating static pages using 15 workers (12/24) 
+  Generating static pages using 15 workers (18/24) 
+✓ Generating static pages using 15 workers (24/24) in 1074ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/audit
+├ ƒ /api/governance
+├ ○ /architecture
+├ ○ /contact
+├ ○ /feed.xml
+├ ƒ /governance
+├ ○ /icon.svg
+├ ○ /insights
+├   /insights/[slug]
+│ ├ ● /insights/seo-aeo-geo-sxo-differences
+│ ├ ● /insights/what-is-generative-engine-optimization
+│ └ ● /insights/governed-multi-agent-seo-auditor
+├ ○ /lab
+├ ○ /llms-full.txt
+├ ○ /llms.txt
+├ ○ /opengraph-image
+├ ○ /projects
+├   /projects/[slug]
+│ ├ ● /projects/visibility-lab
+│ ├ ● /projects/health-claims-adjudicator
+│ ├ ● /projects/datasetu
+│ └ ● [+2 more paths]
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+
+▶ Governance post-build: crawling the built site against site rules
+  Crawled 16 pages · sitemap lists 16 URLs
+
+Site rules
+  ✓ pass  SITE-01    Page titles are 30–60 characters
+  ✓ pass  SITE-02    Meta descriptions are 70–160 characters
+  ✓ pass  SITE-03    Exactly one H1 per page
+  ✓ pass  SITE-04    Canonical URL on every page
+  ✓ pass  SITE-05    Every image has alt text
+  ✓ pass  SITE-06    JSON-LD parses and declares @context and @type
+  ✓ pass  SITE-07    Unique titles across pages
+  ✓ pass  SITE-08    html lang attribute set
+  ✓ pass  SITE-09    llms.txt is published
+  ✓ pass  SITE-10    AI crawlers allowed in robots.txt
+  ✓ pass  SITE-11    Sitemap lists every crawlable page
+  ✓ pass  SITE-12    No broken internal links
+  12/12 passed, 0 blocking, 0 warning(s)
+
+✓ Site complies with the rulebook — OK to deploy
+

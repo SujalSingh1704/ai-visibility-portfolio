@@ -11,21 +11,24 @@ Raw material for your report and viva. **Write the report in your own words.** U
 5. **Governance design**: rulebook structure; five enforcement points (rulebook load, pre-run, per-agent, output, build); core invariants; human approval and review expiry; audit log with the rulebook SHA-256; mapping to NIST AI RMF (IMPLEMENTATION_PLAN §5.5).
 6. **Implementation**: Next.js/TypeScript, the Groq API with OpenAI's open-weight gpt-oss models (JSON mode, reasoning effort per agent, per-model rate-limit reservations), Zod validation with a repair retry, SSRF-safe fetcher, robots.txt parser, 37 deterministic checks, server-sent-event streaming.
 7. **How the site applies each pillar**: table in IMPLEMENTATION_PLAN §6, plus screenshots (view-source JSON-LD, `/llms.txt`, `/robots.txt`).
-8. **Testing and results**: 81 automated tests; governed build output (12/12 site rules); Lighthouse and PageSpeed; Rich Results and Schema validators; Search Console indexing; Lab self-audit scores; GEO before/after prompt table.
+8. **Testing and results**: 82 automated tests; governed build output (12/12 site rules); Lighthouse and PageSpeed; Rich Results and Schema validators; Search Console indexing; Lab self-audit scores; GEO before/after prompt table.
 9. **Limitations and future work**: GEO effects are slow and hard to attribute; in-memory state without Upstash; heuristic readability; no JavaScript rendering of audited pages; ideas such as a PageSpeed API integration, scheduled self-audits, more languages.
 10. **AI-assistance declaration** (if your institution requires one) and **references**.
 
 ## Evidence checklist (screenshots go in `evidence/`)
 
-- [ ] Home page on desktop and phone
-- [ ] Lab: a full AI audit (pipeline, governance trace, scores, findings, fixes)
-- [ ] Lab: blocked by PRE-02 (the "Blocked demo (SSRF)" button)
-- [ ] Lab: blocked because the rulebook was a draft (take this before approving)
-- [ ] `/governance`: rulebook metadata, live status, run log
-- [ ] `npm run build` output with preflight and 12/12 site rules
-- [ ] A failing build: e.g. shorten a project `summary` below 70 characters → CONTENT-04 fails (then revert)
-- [ ] `npm test`: 81 passing
-- [ ] PageSpeed Insights (mobile and desktop), Rich Results Test, Schema Markup Validator
+- [x] Home page on desktop and phone — `evidence/home-desktop.jpg`, `evidence/home-phone.jpg`
+- [x] Lab: a full AI audit (pipeline, governance trace, scores, findings, fixes) — `evidence/lab-self-audit-production.jpg`
+- [x] Lab: blocked by PRE-02 (the "Blocked demo (SSRF)" button) — `evidence/lab-blocked-ssrf-production.jpg`
+- [ ] Lab: blocked because the rulebook was a draft or invalid — take your own screenshot if you want one; the earlier blocked runs were shown live in this session
+- [x] `/governance`: rulebook metadata and live status — `evidence/governance-production.jpg` (the run log fills reliably only with Upstash, step 11)
+- [x] `npm run build` output with preflight and 12/12 site rules — `evidence/build-governance.txt`
+- [x] A failing build: a project summary shortened to 10 characters → CONTENT-04 blocks the build — `evidence/failing-build-demo.txt`
+- [x] `npm test`: 82 passing — `evidence/tests.txt`
+- [x] PageSpeed Insights 100/100/100/100 on mobile and desktop — `evidence/pagespeed-*.jpg`, `evidence/pagespeed-production.json`
+- [x] Schema Markup Validator: 0 errors, 0 warnings — `evidence/schema-validator-article.jpg`
+- [x] Site rules against production: 12/12 — `evidence/site-rules-production.txt`
+- [ ] Google Rich Results Test — run it yourself at search.google.com/test/rich-results (it may show a CAPTCHA, which I must not solve)
 - [ ] Search Console: sitemap processed, pages indexed
 - [ ] GEO prompt panel before and after
 

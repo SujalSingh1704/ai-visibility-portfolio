@@ -16,7 +16,7 @@
 | 6. Content, architecture and governance pages | ✅ done; profile needs your details |
 | 7. Verify, measure, submit | ⏳ after deploy (part you, part me) |
 
-Verified so far: `npm run typecheck` clean · `npm test` 81/81 · `npm run build` passes preflight and **12/12 site rules** ·
+Verified so far: `npm run typecheck` clean · `npm test` 82/82 · `npm run build` passes preflight and **12/12 site rules** ·
 live smoke test (example.com and MDN audited; `127.0.0.1` blocked by PRE-02; Google search blocked by robots.txt, PRE-06).
 
 ---
@@ -227,7 +227,7 @@ is stored in Upstash Redis when configured, otherwise in memory, and shown on `/
 |---|---|
 | Govern | Owned, versioned, human-approved rulebook; review expiry; core invariants |
 | Map | Documented roles, data flows and risks (SSRF, prompt injection, hallucination, cost, PII) |
-| Measure | Deterministic checks, evidence rule, critic, 81 tests, Lighthouse CI, build-time site rules |
+| Measure | Deterministic checks, evidence rule, critic, 82 tests, Lighthouse CI, build-time site rules |
 | Manage | Fail-closed gates, rate and budget limits, deterministic fallback, redaction, audit log |
 
 ---
@@ -271,7 +271,7 @@ content/        profile.ts ← your details, projects.ts, insights.ts, types.ts
 components/     LabClient, GovernanceLive, SiteChrome, JsonLd
 lib/            kv, audit-log, pii, site, meta, jsonld, llms
 scripts/        governance-preflight.ts, governance-postbuild.ts, site-audit.ts, lib/
-tests/          governance/, tools/, agents/ (81 tests)
+tests/          governance/, tools/, agents/ (82 tests)
 .github/workflows/ci.yml, lighthouserc.json
 ```
 

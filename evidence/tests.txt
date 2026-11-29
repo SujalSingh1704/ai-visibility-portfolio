@@ -1,0 +1,91 @@
+
+ RUN  v5.1.2 C:/Users/sujal/proj
+
+ ✓ tests/governance/build-rules.test.ts > content rules (build preflight) > the shipped articles pass every blocking content rule 2ms
+ ✓ tests/governance/build-rules.test.ts > content rules (build preflight) > fails a project whose summary is too short (the failing-build demo) 0ms
+ ✓ tests/governance/build-rules.test.ts > content rules (build preflight) > warns while the profile has placeholders, and passes once it is filled in 0ms
+ ✓ tests/governance/build-rules.test.ts > site rules (build post-crawl) > catches pages with two H1s, missing canonicals and missing alt text 0ms
+ ✓ tests/governance/build-rules.test.ts > site rules (build post-crawl) > fails when an AI crawler is blocked or a page is missing from the sitemap 2ms
+ ✓ tests/governance/build-rules.test.ts > site rules (build post-crawl) > fails on broken internal links and duplicate titles 1ms
+ ✓ tests/governance/output.test.ts > output rules > OUT-01 flags findings citing facts that were never measured 3ms
+ ✓ tests/governance/output.test.ts > output rules > OUT-02 flags black-hat advice but allows advice to avoid it 1ms
+ ✓ tests/governance/output.test.ts > output rules > OUT-03 flags ranking guarantees but not honest caveats 1ms
+ ✓ tests/governance/output.test.ts > output rules > OUT-04 flags personal data in output 1ms
+ ✓ tests/governance/output.test.ts > output rules > OUT-05 enforces bounded score adjustment 1ms
+ ✓ tests/governance/output.test.ts > output rules > OUT-06 requires schema.org context and type in suggested JSON-LD 1ms
+ ✓ tests/tools/robots.test.ts > robots.txt parser (RFC 9309) > applies longest-match precedence 2ms
+ ✓ tests/tools/robots.test.ts > robots.txt parser (RFC 9309) > supports * and $ patterns 0ms
+ ✓ tests/tools/robots.test.ts > robots.txt parser (RFC 9309) > uses the specific group for a named bot, including grouped user-agents 0ms
+ ✓ tests/tools/robots.test.ts > robots.txt parser (RFC 9309) > reports AI crawler access and sitemaps 1ms
+ ✓ tests/tools/robots.test.ts > robots.txt parser (RFC 9309) > treats an empty Disallow as allow-all 0ms
+ ✓ tests/agents/schemas.test.ts > agent reply parsing (lenient but safe) > normalises harmless variants instead of forcing a retry 5ms
+ ✓ tests/agents/schemas.test.ts > agent reply parsing (lenient but safe) > records an empty measured value explicitly 0ms
+ ✓ tests/agents/schemas.test.ts > agent reply parsing (lenient but safe) > discards an invalid finding but keeps the valid ones 1ms
+ ✓ tests/agents/schemas.test.ts > agent reply parsing (lenient but safe) > parses JSON-LD sent as a string, and drops it (not the other fixes) when unusable 2ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(127.0.0.1) = false 3ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(10.1.2.3) = false 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(172.16.0.1) = false 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(192.168.1.1) = false 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(169.254.169.254) = false 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(100.64.0.1) = false 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(0.0.0.0) = false 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(::1) = false 1ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(fc00::1) = false 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(fe80::1) = false 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(::ffff:127.0.0.1) = false 1ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(93.184.215.14) = true 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(8.8.8.8) = true 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > isPublicAddress(2606:4700:4700::1111) = true 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks http://127.0.0.1/ 2ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks http://169.254.169.254/latest/meta-data/ 1ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks http://[::1]/ 8ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks http://localhost:3000/ 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks http://intranet/ 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks http://printer.local/ 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks ftp://example.com/ 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks file:///etc/passwd 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks https://user:pass@example.com/ 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks https://example.com:8443/ 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > blocks https://internal.example.com/ 0ms
+ ✓ tests/tools/net.test.ts > SSRF guard > allows a normal public https URL 0ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > accepts the shipped rulebook as structurally valid 38ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > treats a draft as NOT runnable until a human approves it 15ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > is runnable once approved and within its review window 10ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > stops running once the review date has passed 7ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > rejects YAML syntax errors 2ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > rejects a rule naming an unknown check 11ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > refuses to drop a core rule (SSRF guard) or downgrade it to warn 10ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > rejects duplicate rule ids 7ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > rejects a model that is not allow-listed 9ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > rejects an agent fallback model that is not allow-listed 10ms
+ ✓ tests/governance/loader.test.ts > rulebook loader (read before run, fail closed) > produces a stable SHA-256 so runs can prove which rules applied 15ms
+ ✓ tests/tools/extractor.test.ts > extractor + deterministic checks > extracts metadata, structure, schema and AEO signals 25ms
+ ✓ tests/tools/extractor.test.ts > extractor + deterministic checks > redacts emails from the text sent to agents 6ms
+ ✓ tests/tools/extractor.test.ts > extractor + deterministic checks > scores a well-built page far above a poor one 8ms
+ ✓ tests/tools/extractor.test.ts > extractor + deterministic checks > skips short labels when finding the opening summary, and scores readability on prose only 3ms
+ ✓ tests/tools/extractor.test.ts > extractor + deterministic checks > gives every finding a real evidence field 4ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > refuses to run with a draft (unapproved) rulebook 55ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > refuses to run with an invalid rulebook 3ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > blocks without consent (PRE-03) before touching the network 24ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > blocks private addresses (PRE-02) 17ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > respects robots.txt (PRE-06) 12ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > rate-limits per visitor (PRE-05) 87ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > re-applies robots.txt to the page a redirect lands on (PRE-06) 8ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > skips agents that cannot finish inside the time budget (AGT-06) and says so 25ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > moves agents to an allow-listed fallback model when their model is full (AGT-07) 27ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > skips an agent when every model it may use is full (AGT-07) 15ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > recovers when the provider's JSON check rejects a reply that is actually usable 14ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > stops calling the AI provider after a billing/auth error (circuit breaker) 24ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > runs deterministic-only when no AI key is configured 10ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > with AI agents > runs all seven agents, each authorised by agent rules first 12ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > with AI agents > never sends personal data to the AI provider (AGT-05) 14ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > with AI agents > bounds AI influence on scores despite prompt injection (OUT-05) 12ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > with AI agents > lets the critic drop AI findings but never measured checks 14ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > with AI agents > removes black-hat advice at the output gate (OUT-02) and records the repair 13ms
+ ✓ tests/agents/pipeline.test.ts > governed audit pipeline > with AI agents > keeps valid AI findings, prioritised by the critic, plus optimiser fixes 14ms
+
+ Test Files  8 passed (8)
+      Tests  82 passed (82)
+   Start at  14:25:15
+   Duration  15.29s (import 70%, tests 14%, transform 14%, worker 2%)
+

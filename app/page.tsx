@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
       <section className="pb-12">
-        <p className="mb-3 text-sm font-medium uppercase tracking-wider text-accent">{profile.jobTitle}</p>
+        <div className="mb-3 text-sm font-medium uppercase tracking-wider text-accent">{profile.jobTitle}</div>
         <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
           {profile.name} — {profile.headline}
         </h1>

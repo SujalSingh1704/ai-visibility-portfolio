@@ -10,8 +10,8 @@ These steps need **your identity, your accounts, your judgement or your signatur
 | 1 | ✅ Rulebook v1.1.0 approved by you (2026-11-29); Lab verified end to end | Governance requires a human owner; an AI must not approve its own rules | — |
 | 2 | ✅ Profile filled from your resume. Optional: photo; check project write-ups | Only you know them | 5 min |
 | 3 | ⚠️ Groq key works (Lab verified), but it's still the key pasted in chat: create a new one, delete the old ones | Your accounts and secret keys | 5 min |
-| 4 | GitHub repo + first push | Your account and login | 10 min |
-| 5 | Vercel deploy + secrets | Your account; the key is a secret | 10 min |
+| 4 | ✅ GitHub: github.com/SujalSingh1704/ai-visibility-portfolio (public) | Your account and login | — |
+| 5 | ✅ Live at https://sujal-kumar-singh.vercel.app (push again to deploy updates) | Your account; the key is a secret | — |
 | 6 | Google Search Console + Bing | Your Google/Microsoft accounts | 15 min |
 | 7 | AI-assistant prompt test (GEO before/after) | Your accounts; your evidence | 20 min ×2 |
 | 8 | *(Optional)* Link the site from profiles you choose | Your accounts | 10 min |
