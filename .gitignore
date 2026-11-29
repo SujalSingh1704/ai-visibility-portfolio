@@ -20,3 +20,6 @@ coverage/
 .DS_Store
 *.log
 .vercel
+
+# written by `next dev` for coding tools; not part of the project
+AGENTS.md
