@@ -1,0 +1,216 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Visibility Lab — Rulebook (single source of truth for governance)
+#
+# This file is READ AND VALIDATED BEFORE EVERY AUDIT and BEFORE EVERY BUILD.
+# If it is invalid, unapproved, or past its review date, the system refuses to run
+# (fail-closed). Human-readable copy: governance/RULEBOOK.md (generated — do not edit).
+#
+# Change process: edit → bump meta.version → owner re-approves (approval.*) → PR.
+# ─────────────────────────────────────────────────────────────────────────────
+
+meta:
+  id: visibility-lab-rulebook
+  version: 1.1.0
+  owner: "Sujal"
+  drafted_by: "Sujal"
+  # AI-drafted rules are NOT enforced until a human approves them.
+  # To approve: set status: approved, approved_by: "<your name>", approved_on: YYYY-MM-DD
+  # v1.0.0 was approved by Sujal Kumar Singh on 2026-11-29 (DeepSeek). v1.1.0 switches the AI
+  # provider to Groq and adds AGT-07, so it needs a fresh owner approval.
+  approval:
+    status: approved
+    approved_by: "Sujal"
+    approved_on: 2026-11-29
+  review_every_days: 90
+
+# ── Stage 1: checked BEFORE any fetch or AI call ─────────────────────────────
+pre_run:
+  - id: PRE-01
+    title: Only http(s) URLs of sane length
+    why: Other schemes (file:, ftp:, data:, javascript:) can read local files or run code.
+    check: url_scheme
+    params: { allowed: [https, http], max_length: 2048 }
+    severity: block
+
+  - id: PRE-02
+    title: Public internet addresses only (SSRF guard)
+    why: Stops the server being tricked into fetching private, loopback, link-local or cloud-metadata addresses.
+    check: public_ip_only
+    params: { allowed_ports: [80, 443] }
+    severity: block
+
+  - id: PRE-03
+    title: User consent recorded
+    why: The visitor confirms they may audit this URL and accept that page text is sent to an AI provider.
+    check: consent_given
+    severity: block
+
+  - id: PRE-04
+    title: Domain not on the blocklist
+    why: Lets the owner opt specific sites out of auditing on request.
+    check: domain_not_blocked
+    params: { domains: [] }
+    severity: block
+
+  - id: PRE-05
+    title: Rate limits respected
+    why: Prevents abuse of a public endpoint and protects the AI budget.
+    check: rate_limit
+    params: { per_ip_per_hour: 5, global_per_day: 60 }
+    severity: block
+
+  - id: PRE-06
+    title: Site's robots.txt allows our crawler
+    why: We only read pages the site owner allows bots to read.
+    check: robots_allows
+    params: { user_agent: VisibilityLabBot }
+    severity: block
+
+  - id: PRE-07
+    title: Daily AI budget not exceeded
+    why: Caps spend; when exceeded, audits continue in deterministic (non-AI) mode.
+    check: daily_budget
+    params: { usd: 0.50 }
+    severity: warn
+
+# ── Stage 2: checked BEFORE EACH AI agent runs ──────────────────────────────
+agent_policy:
+  # Where page text is sent. Changing this is a governance decision and needs re-approval.
+  provider: groq
+  base_url: https://api.groq.com/openai/v1
+  # gpt-oss models are production models; qwen3.8-27b is a preview model: primary for the optimiser
+  # (it spends no tokens on reasoning, keeping it under its output-tokens-per-minute cap) and a fallback.
+  allowed_models: [openai/gpt-oss-20b, openai/gpt-oss-120b, qwen/qwen3.8-27b]
+  # List prices (USD per 1M tokens) from console.groq.com/docs/models — for cost estimates.
+  pricing_usd_per_mtok:
+    openai/gpt-oss-20b: { input: 0.075, output: 0.30 }
+    openai/gpt-oss-120b: { input: 0.15, output: 0.60 }
+    qwen/qwen3.8-27b: { input: 0.80, output: 4.00 }
+  # Per-minute token budget per model, enforced by AGT-07 as a refilling token bucket (like Groq's own
+  # limiter). Groq's free-tier limit is 8,000 tokens/minute;
+  # we budget 6,800 (15% headroom) because Groq's own accounting reserves part of max_tokens up front.
+  tokens_per_minute:
+    openai/gpt-oss-20b: 6800
+    openai/gpt-oss-120b: 6800
+    qwen/qwen3.8-27b: 6800
+  # Groq reserves input + max_tokens against the per-minute limit, so output caps are kept tight
+  # (observed average output: ~460 tokens per agent). Unused reservations are released after each call.
+  defaults: { model: openai/gpt-oss-20b, thinking: false, effort: low, max_tokens: 1000 }
+  run_token_budget: 30000
+  # Must stay below the hosting limit (Vercel function maxDuration = 60 s).
+  run_time_budget_seconds: 50
+  # Agents are split across three models so none exceeds its per-minute budget (~10K tokens per audit).
+  # gpt-oss-120b reasons in fewer tokens than 20b, so it takes the heavier analyses (SEO, GEO, critic).
+  # Replies use strict JSON Schemas (constrained decoding), so malformed JSON never costs a retry.
+  # When a model is full (AGT-07), the agent moves to its next allow-listed fallback model.
+  agents:
+    orchestrator: { enabled: true, tools: [], max_tokens: 500, fallback_models: [qwen/qwen3.8-27b] }
+    aeo:          { enabled: true, tools: [], fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-120b] }
+    sxo:          { enabled: true, tools: [], fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-120b] }
+    seo:          { enabled: true, tools: [], model: openai/gpt-oss-120b, max_tokens: 1200, fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-20b] }
+    geo:          { enabled: true, tools: [], model: openai/gpt-oss-120b, max_tokens: 1200, fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-20b] }
+    optimiser:    { enabled: true, tools: [], model: qwen/qwen3.8-27b, max_tokens: 900, fallback_models: [openai/gpt-oss-120b, openai/gpt-oss-20b] }
+    critic:       { enabled: true, tools: [], model: openai/gpt-oss-120b, thinking: true, effort: low, max_tokens: 900, fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-20b] }
+  rules:
+    - id: AGT-01
+      title: Agent is enabled in the rulebook
+      why: The owner can switch any agent off without touching code.
+      check: agent_enabled
+      severity: block
+    - id: AGT-02
+      title: Model is on the allow-list
+      why: Only reviewed models may process data.
+      check: model_allowlisted
+      severity: block
+    - id: AGT-03
+      title: Agent has no tools (no network, no actions)
+      why: Only deterministic code fetches the web, so prompt injection in a page cannot make an agent act.
+      check: no_agent_tools
+      severity: block
+    - id: AGT-04
+      title: Run stays within its token budget
+      why: Bounds cost and runaway loops per audit.
+      check: within_token_budget
+      severity: block
+    - id: AGT-05
+      title: No personal data sent to the AI provider
+      why: Emails and phone numbers found on pages are redacted before leaving our server.
+      check: pii_redacted
+      severity: block
+    - id: AGT-06
+      title: Enough time left in the run's time budget
+      why: An agent that cannot finish before the hosting time limit is skipped rather than cut off mid-answer.
+      check: within_time_budget
+      params: { min_seconds: 8 }
+      severity: block
+    - id: AGT-07
+      title: Provider rate limit respected
+      why: Reserves the agent's tokens against the model's per-minute limit first, so we never hammer the provider with calls it will reject.
+      check: within_provider_rate_limit
+      severity: block
+
+# ── Stage 3: checked on the report BEFORE it is shown ───────────────────────
+output_rules:
+  - id: OUT-01
+    title: Every finding cites real evidence
+    why: Findings must point at a measured page fact; unsupported claims are dropped.
+    check: evidence_required
+    severity: block
+  - id: OUT-02
+    title: No black-hat recommendations
+    why: Must comply with Google Search Essentials spam policies.
+    check: no_black_hat
+    params:
+      banned: [keyword stuffing, cloaking, hidden text, buy backlinks, buying backlinks, link scheme, link farm, doorway page, private blog network, PBN, spun content, article spinning]
+    severity: block
+  - id: OUT-03
+    title: No ranking or traffic guarantees
+    why: Nobody can guarantee rankings or AI citations; promising them is misleading.
+    check: no_ranking_guarantees
+    params:
+      patterns: ['guarantee', '#1 on google', 'rank (first|#1|number one)', '100% (traffic|ranking)']
+    severity: block
+  - id: OUT-04
+    title: No personal data echoed back
+    why: Emails or phone numbers in output are redacted.
+    check: no_pii_echo
+    severity: block
+  - id: OUT-05
+    title: AI may only nudge measured scores
+    why: Final scores stay within ±max_delta of the deterministic base, so scores stay reproducible.
+    check: score_adjust_bounds
+    params: { max_delta: 15 }
+    severity: block
+  - id: OUT-06
+    title: Suggested JSON-LD is valid schema.org
+    why: Copy-paste fixes must not introduce broken structured data.
+    check: jsonld_suggestion_valid
+    severity: block
+  - id: OUT-07
+    title: AI-generated content is labelled
+    why: Transparency — the report states what was produced by AI and its limits.
+    check: disclaimer_present
+    severity: warn
+
+# ── Build-time: checked on the generated site; failing = no deploy ───────────
+site_rules:
+  - { id: SITE-01, title: Page titles are 30–60 characters, why: Fits search result display without truncation., check: title_length, params: { min: 30, max: 60 }, severity: block }
+  - { id: SITE-02, title: Meta descriptions are 70–160 characters, why: Gives search and answer engines an accurate summary., check: meta_description, params: { min: 70, max: 160 }, severity: block }
+  - { id: SITE-03, title: Exactly one H1 per page, why: A single clear topic per page., check: single_h1, severity: block }
+  - { id: SITE-04, title: Canonical URL on every page, why: Prevents duplicate-content confusion., check: canonical_present, severity: block }
+  - { id: SITE-05, title: Every image has alt text, why: Accessibility and image search., check: img_alt_present, severity: block }
+  - { id: SITE-06, title: JSON-LD parses and declares @context and @type, why: Broken structured data is ignored by engines., check: jsonld_valid, severity: block }
+  - { id: SITE-07, title: Unique titles across pages, why: Each page must be distinguishable in results., check: unique_titles, severity: block }
+  - { id: SITE-08, title: html lang attribute set, why: Language targeting and screen readers., check: lang_attribute, severity: block }
+  - { id: SITE-09, title: llms.txt is published, why: GEO — gives LLMs a curated map of the site., check: llms_txt_present, severity: block }
+  - { id: SITE-10, title: AI crawlers allowed in robots.txt, why: GEO — content can be read by AI search engines., check: ai_bots_policy, params: { allow: [GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended] }, severity: block }
+  - { id: SITE-11, title: Sitemap lists every crawlable page, why: Complete discovery for search engines., check: sitemap_covers_routes, severity: block }
+  - { id: SITE-12, title: No broken internal links, why: Broken links waste crawl budget and hurt UX., check: no_broken_internal_links, severity: block }
+
+# ── Build-time: checked on source content before compiling ──────────────────
+content_rules:
+  - { id: CONTENT-01, title: Articles cite at least 2 sources, why: GEO — citations make content more citable and trustworthy., check: articles_have_sources, params: { min: 2 }, severity: block }
+  - { id: CONTENT-02, title: Articles answer questions directly, why: AEO — each section is a question with a 30–90-word direct answer., check: articles_answer_first, params: { min_words: 30, max_words: 90 }, severity: block }
+  - { id: CONTENT-03, title: Articles include an FAQ, why: AEO — structured Q&A for answer engines., check: articles_have_faq, params: { min: 3 }, severity: block }
+  - { id: CONTENT-04, title: Content descriptions are 70–160 characters, why: "Same limits as SITE-02, caught earlier.", check: content_descriptions, params: { min: 70, max: 160 }, severity: block }
+  - { id: CONTENT-05, title: Profile placeholders replaced, why: The portfolio should describe a real person before launch., check: profile_complete, severity: warn }

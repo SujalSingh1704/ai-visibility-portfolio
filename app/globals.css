@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fbfaf8;
+  --fg: #1b1a17;
+  --muted: #5d5a53;
+  --card: #ffffff;
+  --line: #e6e2da;
+  --accent: #2f5bd3;
+  --accent-fg: #ffffff;
+  --ok: #17794a;
+  --warn: #9a5b00;
+  --bad: #b42318;
+  --soft: #f2f0ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214;
+    --fg: #ecebe8;
+    --muted: #a7a49c;
+    --card: #1a1a1d;
+    --line: #2c2c31;
+    --accent: #8ea8ff;
+    --accent-fg: #0e1020;
+    --ok: #5fd39a;
+    --warn: #f0b45a;
+    --bad: #ff8a80;
+    --soft: #1f1f23;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-soft: var(--soft);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.prose-site p {
+  line-height: 1.75;
+  margin-top: 0.9rem;
+}
+.prose-site h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  margin-top: 2.25rem;
+  letter-spacing: -0.01em;
+}
+.prose-site ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.75rem;
+}
+.prose-site li {
+  margin-top: 0.35rem;
+  line-height: 1.65;
+}
+.prose-site a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}

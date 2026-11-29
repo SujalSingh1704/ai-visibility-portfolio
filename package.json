@@ -1,0 +1,40 @@
+{
+  "name": "ai-visibility-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio + Visibility Lab: a governed multi-agent AI auditor for SEO, GEO, AEO and SXO.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "tsx scripts/governance-preflight.ts && next build && tsx scripts/governance-postbuild.ts",
+    "build:raw": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "governance:check": "tsx scripts/governance-preflight.ts",
+    "governance:site": "tsx scripts/site-audit.ts"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "ipaddr.js": "^2.5.0",
+    "next": "^16.4.6",
+    "openai": "^7.65.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

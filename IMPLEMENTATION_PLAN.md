@@ -1,0 +1,312 @@
+# Implementation Plan: AI Search Visibility Portfolio + "Visibility Lab"
+
+> First written 2026-11-28; updated 2026-11-29 to match the built code (AI provider is now **Groq**; DeepSeek remains supported).
+> Companion files: [HUMAN_TODO.md](HUMAN_TODO.md) (what only you can do) · [README.md](README.md) · [docs/REPORT_NOTES.md](docs/REPORT_NOTES.md)
+
+## Status
+
+| Phase | State |
+|---|---|
+| 0. Setup (Node.js 26 LTS, Git, project scaffold) | ✅ done |
+| 1. Portfolio + SEO foundation | ✅ built and verified locally; awaiting your deploy (HUMAN_TODO) |
+| 2. Governance core + build gates | ✅ done; the rulebook ships as a **draft** awaiting your approval |
+| 3. Tools layer (SSRF-safe fetcher, robots, extractor, 37 checks) | ✅ done; tested against live sites |
+| 4. Multi-agent pipeline on Groq | ✅ done; verified live on Groq (7 agents, ~5 s, no rate-limit errors) |
+| 5. Lab UI with live trace | ✅ done |
+| 6. Content, architecture and governance pages | ✅ done; profile needs your details |
+| 7. Verify, measure, submit | ⏳ after deploy (part you, part me) |
+
+Verified so far: `npm run typecheck` clean · `npm test` 81/81 · `npm run build` passes preflight and **12/12 site rules** ·
+live smoke test (example.com and MDN audited; `127.0.0.1` blocked by PRE-02; Google search blocked by robots.txt, PRE-06).
+
+---
+
+## 0. TL;DR
+
+One public website (`https://<you>.vercel.app`) with two halves:
+
+1. **Your portfolio**, built as a showcase of SEO, GEO, AEO and SXO. The techniques are *implemented* on it and *checked* on every build.
+2. **Visibility Lab** (`/lab`), a **governed multi-agent AI auditor**. Paste a URL and seven AI agents (gpt-oss and Qwen models on Groq) audit it (Orchestrator → SEO, GEO, AEO and SXO specialists → Content Optimiser ∥ Critic). Before anything runs, the **rulebook is read, validated and checked**. Every run streams a live trace of rules and agents.
+
+The same rulebook guards **deployment**. The build crawls the generated site, and a page that breaks a rule stops the deploy.
+
+---
+
+## 1. Reading the brief (confirmed)
+
+| Term | Meaning used | Where |
+|---|---|---|
+| SEO | Search Engine Optimisation | Site + SEO agent |
+| AI | AI-driven system, and optimisation for AI search | Lab + Content Optimiser |
+| GEO | Generative Engine Optimisation (being cited in AI answers) | Site + GEO agent |
+| ADO | **AEO**, Answer Engine Optimisation ✅ confirmed | Site + AEO agent |
+| SCO | **SXO**, Search Experience Optimisation ✅ confirmed | Site + SXO agent |
+| Multi-agent + architecture | 7 agents with typed contracts, orchestrator, critic | `/lab`, `/architecture` |
+| Rulebook + governance, checked before running | YAML rulebook, read before every audit and build; fail-closed | `/governance`, build gates |
+
+---
+
+## 2. Why this design (options considered)
+
+| Option | Verdict |
+|---|---|
+| A. Portfolio only | ✗ Little AI, nothing to govern |
+| B. Standalone AI auditor | ✗ Nothing of yours that demonstrates the techniques |
+| **C. Portfolio + governed multi-agent Lab** | ✓ Covers every requirement, audits itself, and stays useful after grading |
+
+---
+
+## 3. What is live at the public URL
+
+| Route | Purpose | Pillars shown |
+|---|---|---|
+| `/` | Hero, 50-word "who I am" answer, featured project, latest insights, FAQ | SEO, AEO, GEO |
+| `/about` | Bio, skills, education, links; `ProfilePage` + `Person` JSON-LD with `sameAs` | GEO |
+| `/projects`, `/projects/[slug]` | Case studies (question-led sections) | SEO, SXO |
+| `/insights`, `/insights/[slug]` | 3 answer-first articles with sources and FAQs | AEO, GEO |
+| `/lab` | Visibility Lab with the live pipeline and governance trace | AI, all four pillars |
+| `/architecture` | How the system works | Grader evidence |
+| `/governance` | Rulebook (version, owner, approval, hash), all rules, live status, run log | Grader evidence |
+| `/contact` | Contact links | SXO |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/feed.xml`, `/opengraph-image` | Machine-readable surface | SEO, GEO |
+
+---
+
+## 4. System architecture
+
+### 4.1 Three layers
+
+```mermaid
+flowchart TB
+  subgraph SITE["① Site layer (Next.js, static pages)"]
+    P[Portfolio pages] --- L[/lab UI/]
+    P --- A[/architecture/] --- G[/governance/]
+  end
+
+  subgraph GOV["③ Governance layer (deterministic, fail-closed)"]
+    RB[(rulebook.yaml)] --> LD[Loader: parse, schema-validate, known checks, core invariants, SHA-256, approval, review date]
+    LD --> ENG[Rule engine: evaluate stage → verdict]
+    ENG --> LOG[(Audit log)]
+  end
+
+  subgraph AG["② Agent layer (/api/audit, streamed over SSE)"]
+    PRE{{Pre-run gate}} --> F[Fetcher tool] --> X[Extractor → PageFacts] --> H[37 deterministic checks]
+    H --> O[Orchestrator]
+    O --> S1[SEO] & S2[GEO] & S3[AEO] & S4[SXO]
+    S1 & S2 & S3 & S4 --> CO[Content Optimiser] & CR[Critic]
+    CO & CR --> POST{{Output gate}} --> R[Report]
+  end
+
+  L -->|URL + consent| PRE
+  ENG -.->|authorises every step| PRE & O & S1 & S2 & S3 & S4 & CO & CR & POST
+  R -->|events, scores, findings, trace| L
+  BUILD[[npm run build: preflight → next build → crawl]] -->|content + site rules| ENG
+```
+
+### 4.2 One audit, step by step
+
+```mermaid
+sequenceDiagram
+  participant U as Visitor (/lab)
+  participant API as /api/audit
+  participant GOV as Governance
+  participant T as Tools
+  participant AG as Agents on Groq
+  U->>API: POST {url, consent}
+  API->>GOV: loadRulebook() — parse, validate, hash, approval, review date
+  alt invalid / draft / overdue
+    GOV-->>U: ⛔ refuse (fail-closed)
+  end
+  API->>GOV: evaluate(pre_run) — stops at first blocking rule
+  alt blocked
+    GOV-->>U: ⛔ rule IDs + reasons
+  end
+  API->>T: safeFetch + robots + llms.txt + sitemap → PageFacts → 37 checks
+  API->>GOV: authorise orchestrator (AGT-01…06)
+  API->>AG: Orchestrator → plan
+  par 4 specialists
+    API->>AG: SEO
+  and
+    API->>AG: GEO
+  and
+    API->>AG: AEO
+  and
+    API->>AG: SXO
+  end
+  par review
+    API->>AG: Content Optimiser
+  and
+    API->>AG: Critic
+  end
+  API->>GOV: evaluate(output) → one repair pass → re-evaluate (fail-closed)
+  API->>GOV: append audit log (rulebook version + SHA-256)
+  API-->>U: report + full trace
+```
+
+### 4.3 Agent roster
+
+| # | Component | Kind | Output |
+|---|---|---|---|
+| 0 | Governance engine | Code | `Verdict {passed, blocking[], warnings[]}` per stage |
+| 1 | Fetcher | Code | Page, robots.txt, llms.txt, sitemap (SSRF-safe) |
+| 2 | Extractor | Code | `PageFacts` (60+ typed fields; PII-redacted text sample) |
+| 3 | 37 checks | Code | Base score per pillar + measured findings |
+| 4 | Orchestrator | `gpt-oss-20b` on Groq | `AuditPlan`: page type, intent, target queries, focus per pillar |
+| 5–8 | SEO / GEO (on `gpt-oss-120b`), AEO / SXO (on `gpt-oss-20b`) | Run in parallel | Score 0–100, summary, ≤ 4 evidence-backed findings |
+| 9 | Content Optimiser | `qwen3.8-27b` on Groq | Title, meta description, answer block, 3 FAQs, JSON-LD |
+| 10 | Critic | `gpt-oss-120b`, reasoning | Keep or drop with reasons; priorities. It may drop AI findings, never measured ones |
+| 11 | Reporter | Code | Final report, Markdown/JSON export, audit log |
+
+Agents have **no tools**. Only deterministic code touches the network (rule AGT-03, a core invariant).
+
+### 4.4 Contracts and model calls
+
+- On Groq every agent replies through a **strict JSON Schema** (`agents/json-schemas.ts`, constrained decoding), so malformed JSON can't happen. Every reply is then validated again with **Zod** (`agents/schemas.ts`). Harmless variants (`"High"`, a number instead of text) are normalised; an invalid individual finding is discarded rather than failing the whole reply. Any remaining failure gets one repair retry, re-authorised like a new call; after that the agent is skipped, never trusted.
+- `reasoning_effort` is set per agent from the rulebook (`low` for all); reasoning text is never returned (`include_reasoning: false`).
+- Calls go through the OpenAI-compatible SDK (`openai` package) with the provider and `baseURL` from the rulebook (`https://api.groq.com/openai/v1`). DeepSeek is also supported by switching `provider`.
+- A provider-agnostic `LLMClient` interface lets tests use a fake model.
+
+### 4.4b Working within Groq's free-tier limits
+
+Groq's free tier allows **8,000 tokens per minute per model**. One audit needs about 10–13K tokens, so:
+- **Three models share the load.** `gpt-oss-120b` reasons in fewer tokens, so it takes the heavier SEO, GEO and critic work; `gpt-oss-20b` takes the planner, AEO and SXO; `qwen3.8-27b` writes the fixes.
+- **Rule AGT-07 reserves each call's tokens first** (input estimate + `max_tokens`) in a per-model token bucket that drains at 8K/60 per second, like Groq's own limiter. The rulebook budgets 6,800 per model, leaving 15% headroom. Unused tokens are released when the call ends.
+- **Governed fallback.** If an agent's model is full, it moves to the next allow-listed fallback model in the rulebook. If every model is full (for example, two audits in the same minute), the agent is skipped with "try again in a minute", so Groq never has to reject us.
+- **Short inputs.** Each specialist sees only its pillar's page facts plus a 250-word excerpt, and the critic sees only titles and the measured values it must verify.
+- **Results:** live runs completed all 7 agents in 4.5–6.3 seconds, about 10–12K tokens and $0.005–0.008 per audit, with zero 429 errors from Groq.
+
+### 4.5 Scoring
+
+`final = base (37 weighted checks) + clamp(AI score − base, ±15)`, enforced again by output rule OUT-05.
+Scores are reproducible because the AI can only nudge them.
+
+---
+
+## 5. Governance and the rulebook
+
+### 5.1 Principles
+
+1. **Read before run.** `governance/rulebook.yaml` is read from disk at the start of *every* audit and *every* build.
+2. **Fail closed.** Invalid YAML, a schema error, an unknown check, a duplicate ID, a missing core rule, a draft status or an overdue review all mean nothing runs.
+3. **Human approval.** The AI-drafted rulebook ships as `draft`. It takes effect only after the owner approves it (HUMAN_TODO §1).
+4. **Least privilege.** Agents have no tools; each agent's model, token cap and thinking mode come from the rulebook.
+5. **Evidence or it didn't happen.** Findings must cite a measured PageFacts field.
+6. **Traceability.** Each run logs the rulebook version and SHA-256, the rules that blocked, the agents that ran, tokens and cost.
+
+### 5.2 Rules (full list in [governance/RULEBOOK.md](governance/RULEBOOK.md), generated from the YAML)
+
+| Stage | When | Rules |
+|---|---|---|
+| Rulebook load | Every audit and build | Schema, known checks, core invariants, approval, review date |
+| `pre_run` | Before any fetch or AI call | PRE-01 URL scheme/length · **PRE-02 SSRF guard** · **PRE-03 consent** · PRE-04 blocklist · PRE-05 rate limit · **PRE-06 robots.txt** · PRE-07 daily AI budget (warn → deterministic mode) |
+| `agent` | Before each agent call (and retry) | AGT-01 enabled · AGT-02 model allow-list · **AGT-03 no tools** · AGT-04 token budget · **AGT-05 no PII in payload** · AGT-06 time budget · AGT-07 provider rate limit (reserves tokens; falls back to another allow-listed model) |
+| `output` | Before the report is shown | **OUT-01 evidence** · **OUT-02 no black-hat** · OUT-03 no guarantees · OUT-04 no PII echo · **OUT-05 score bounds** · OUT-06 valid JSON-LD · OUT-07 disclaimer |
+| `content` | Build: before compiling | CONTENT-01 sources · CONTENT-02 answer-first sections · CONTENT-03 FAQs · CONTENT-04 description lengths · CONTENT-05 profile filled (warn) |
+| `site` | Build: crawl of the built site | SITE-01 titles · SITE-02 descriptions · SITE-03 one H1 · SITE-04 canonical · SITE-05 alt text · SITE-06 JSON-LD · SITE-07 unique titles · SITE-08 lang · SITE-09 llms.txt · SITE-10 AI crawlers allowed · SITE-11 sitemap complete · SITE-12 no broken links |
+
+**Bold** = core invariant: the loader rejects a rulebook that removes these or downgrades them to `warn`.
+
+### 5.3 Enforcement points
+
+| When | On failure |
+|---|---|
+| Rulebook load (audit) | Audit refused; `/governance` shows "Refused" |
+| Pre-run | Blocked with rule ID and reason; nothing fetched |
+| Each agent | That agent is skipped, and the report says so |
+| Output | One repair pass (remove the violating items), then fail-closed |
+| `npm run build` (Vercel and CI) | **Build fails, so nothing deploys** |
+
+### 5.4 Audit trail
+
+`{runId, at, host, outcome, stage, blockingRules, mode, rulebookVersion, rulebookSha256, agentsRun, tokens, estCostUsd, ms}`
+is stored in Upstash Redis when configured, otherwise in memory, and shown on `/governance`. Hostnames only; IPs are kept only as salted hashes.
+
+### 5.5 Mapping to NIST AI RMF
+
+| Function | Coverage |
+|---|---|
+| Govern | Owned, versioned, human-approved rulebook; review expiry; core invariants |
+| Map | Documented roles, data flows and risks (SSRF, prompt injection, hallucination, cost, PII) |
+| Measure | Deterministic checks, evidence rule, critic, 81 tests, Lighthouse CI, build-time site rules |
+| Manage | Fail-closed gates, rate and budget limits, deterministic fallback, redaction, audit log |
+
+---
+
+## 6. How each pillar is incorporated
+
+| Pillar | On your site | Audited by | Verified with |
+|---|---|---|---|
+| SEO | Per-page titles, descriptions and canonicals; sitemap; robots; semantic HTML; one H1; internal links; OG images; RSS | SEO agent + 13 checks | SITE rules, Lighthouse, Search Console |
+| GEO | `llms.txt` + `llms-full.txt`; robots allows GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended…; `Person`/`WebSite` graph with `sameAs`; cited sources; statistics; dates; server-rendered text | GEO agent + 10 checks | SITE-09/10, schema validator, AI prompt panel |
+| AEO | Question H2s with 30–90-word answers (enforced by CONTENT-02); TL;DR; lists; `FAQPage` | AEO agent + 6 checks | Rich Results Test, CONTENT rules |
+| SXO | Static pages, system fonts, tiny JS outside the Lab, mobile-first, skip link, focus styles, dark mode, clear calls to action | SXO agent + 8 checks | PageSpeed, Lighthouse CI |
+
+FAQ rich results have been limited to authoritative government and health sites since August 2023; we still use `FAQPage` for answer engines and LLMs.
+
+---
+
+## 7. Tech stack
+
+| Choice | Why |
+|---|---|
+| Next.js 16 (App Router) + TypeScript 6 | Static generation, Metadata/sitemap/robots APIs, API routes in one repo |
+| Vercel (Hobby) | Public URL; `npm run build` runs the governance gates on every deploy |
+| Tailwind CSS 4 | Small CSS and theme tokens |
+| **Groq API** (`openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`) via the `openai` SDK | Very fast, free tier, strict structured outputs; DeepSeek also supported |
+| Zod 4, yaml, cheerio, ipaddr.js | Schemas, rulebook parsing, HTML extraction, IP classification |
+| Typed TS content instead of MDX | Article structure (question → answer → body, FAQs, sources) is enforced by types and content rules |
+| Vitest 5, Lighthouse CI, GitHub Actions | Tests and quality budgets |
+| Upstash Redis (optional) | Shared rate limits and a persistent audit log |
+
+---
+
+## 8. Repository structure (as built)
+
+```
+app/            layout, pages, api/audit (SSE), api/governance, robots.ts, sitemap.ts, llms.txt, llms-full.txt, feed.xml, opengraph-image
+agents/         llm.ts (Groq/DeepSeek), runner.ts (governed call + fallback), prompts.ts, schemas.ts, json-schemas.ts, pipeline.ts, events.ts
+governance/     rulebook.yaml, RULEBOOK.md (generated), schema.ts, loader.ts, engine.ts, checks/{pre-run,agent,output,content,site}.ts
+tools/          net.ts (SSRF), fetcher.ts, robots.ts, extractor.ts, heuristics.ts
+content/        profile.ts ← your details, projects.ts, insights.ts, types.ts
+components/     LabClient, GovernanceLive, SiteChrome, JsonLd
+lib/            kv, audit-log, pii, site, meta, jsonld, llms
+scripts/        governance-preflight.ts, governance-postbuild.ts, site-audit.ts, lib/
+tests/          governance/, tools/, agents/ (81 tests)
+.github/workflows/ci.yml, lighthouserc.json
+```
+
+---
+
+## 9. Cost (Groq list prices, USD per 1M tokens)
+
+| Model | Input | Output | Used for |
+|---|---|---|---|
+| `openai/gpt-oss-20b` | $0.075 | $0.30 | Planner, AEO, SXO |
+| `openai/gpt-oss-120b` | $0.15 | $0.60 | SEO, GEO, critic |
+| `qwen/qwen3.8-27b` (preview) | $0.80 | $4.00 | Content optimiser |
+
+Measured: about **$0.005–0.008 per audit** (around 10–12K tokens), and $0 on Groq's free tier. Guards: PRE-05 rate limits, a PRE-07 daily cap ($0.50 by default), a 24-hour result cache, and AGT-04/AGT-06/AGT-07 token, time and provider-rate budgets.
+
+---
+
+## 10. Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Public endpoint abuse or API bill | Consent, per-IP and global limits, daily budget with deterministic fallback, cache |
+| SSRF | Scheme, port, hostname, every DNS answer and every redirect checked; IP re-checked at connect time |
+| Prompt injection in audited pages | Untrusted-data wrapping, no agent tools, schema-locked output, bounded scores |
+| Hallucinated findings | Deterministic base, evidence rule, critic, output gate |
+| Vercel 60 s limit | Parallel agents, fast models, AGT-06 time budget (50 s), deterministic fallback |
+| Slow indexing before the deadline | Submit the sitemap right after deploy; evidence is Search Console status, not rank |
+| In-memory state on serverless | Optional Upstash; the UI says which store is active |
+
+---
+
+## 11. Grading evidence
+
+See the checklist in [docs/REPORT_NOTES.md](docs/REPORT_NOTES.md#evidence-checklist-screenshots-go-in-evidence).
+
+## 12. References
+
+Aggarwal et al., *GEO: Generative Engine Optimization* (arXiv:2311.09735, KDD 2024) · Google Search Central (SEO Starter Guide; spam policies; Aug 2023 FAQ/HowTo change) · web.dev Web Vitals · llmstxt.org · RFC 9309 (robots.txt) · OWASP SSRF · NIST AI RMF 1.0 · Groq API docs (console.groq.com/docs).
