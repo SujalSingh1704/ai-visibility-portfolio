@@ -30,8 +30,8 @@ export const AGENT_NAMES = [
   "orchestrator",
   "seo",
   "geo",
-  "aeo",
-  "sxo",
+  "ado",
+  "sco",
   "optimiser",
   "critic",
 ] as const;

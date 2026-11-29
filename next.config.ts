@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
     "/api/**/*": ["./governance/rulebook.yaml"],
     "/governance": ["./governance/rulebook.yaml"],
   },
+  async redirects() {
+    // The comparison article was renamed when the pillars became SEO, GEO, ADO and SCO.
+    return [
+      { source: "/insights/seo-aeo-geo-sxo-differences", destination: "/insights/seo-geo-ado-sco-differences", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

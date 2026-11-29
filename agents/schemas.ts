@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const PILLARS = ["SEO", "GEO", "AEO", "SXO"] as const;
+export const PILLARS = ["SEO", "GEO", "ADO", "SCO"] as const;
 export type Pillar = (typeof PILLARS)[number];
 
 export const SeveritySchema = z.enum(["critical", "high", "medium", "low"]);
@@ -81,8 +81,8 @@ export const OrchestratorOutputSchema = z.object({
   focus: z.object({
     SEO: text(0, 400),
     GEO: text(0, 400),
-    AEO: text(0, 400),
-    SXO: text(0, 400),
+    ADO: text(0, 400),
+    SCO: text(0, 400),
   }),
 });
 export type AuditPlan = z.infer<typeof OrchestratorOutputSchema>;

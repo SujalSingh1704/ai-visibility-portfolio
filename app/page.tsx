@@ -14,11 +14,11 @@ export const metadata = pageMeta({
   type: "profile",
 });
 
-const PILLARS: { name: string; brief?: string; text: string }[] = [
-  { name: "SEO", text: "Crawlable, indexable, fast pages with clean metadata and structured data." },
-  { name: "GEO", text: "Content AI engines can read, trust and cite: sources, statistics, entity markup, llms.txt." },
-  { name: "AEO", brief: "ADO", text: "Question-led sections with direct 40–60-word answers for snippets and voice." },
-  { name: "SXO", brief: "SCO", text: "Fast, accessible, mobile-first pages that match intent and offer a clear next step." },
+const PILLARS = [
+  { name: "SEO", text: "Crawlable, indexable, fast, mobile-first pages with clean metadata." },
+  { name: "GEO", text: "Generative Engine Optimization: answer-first content AI engines can trust and cite, with sources and statistics." },
+  { name: "ADO", text: "Agent Discovery Optimization: llms.txt, feeds, agent-friendly robots.txt, schema actions and labelled controls so AI agents can find and use the site." },
+  { name: "SCO", text: "Semantic Content Optimization: JSON-LD entities, typed pages, breadcrumbs and FAQ markup that make meaning machine-readable." },
 ];
 
 export default function Home() {
@@ -50,19 +50,12 @@ export default function Home() {
         </h2>
         <p className="mt-3 max-w-3xl text-muted">
           This portfolio is built as a working example of modern search optimisation. Every page is checked against a
-          published rulebook at build time, and the same four pillars are what Visibility Lab audits on any other site. In the assignment brief, ADO is covered by AEO (Answer Engine Optimisation) and SCO by SXO (Search Experience Optimisation).
+          published rulebook at build time, and the same four pillars are what Visibility Lab audits on any other site.
         </p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {PILLARS.map((p) => (
             <li key={p.name} className="rounded-xl border border-line bg-card p-5">
-              <p className="font-semibold">
-                {p.name}
-                {p.brief && (
-                  <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-xs font-medium text-muted">
-                    {p.brief} in the brief
-                  </span>
-                )}
-              </p>
+<p className="font-semibold">{p.name}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">{p.text}</p>
             </li>
           ))}

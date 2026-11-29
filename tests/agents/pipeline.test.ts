@@ -45,8 +45,8 @@ function fakeLLM(payloads: LLMRequest[]): LLMClient {
           pageType: "portfolio",
           primaryIntent: "Hire a data engineer",
           targetQueries: ["jane doe data engineer"],
-          priorityPillars: ["GEO", "SEO", "AEO", "SXO"],
-          focus: { SEO: "a", GEO: "b", AEO: "c", SXO: "d" },
+          priorityPillars: ["GEO", "SEO", "ADO", "SCO"],
+          focus: { SEO: "a", GEO: "b", ADO: "c", SCO: "d" },
         };
       } else if (s.includes("SEO SPECIALIST")) {
         // Tries to obey the prompt injection (score 100) and includes rule-breaking findings.
@@ -165,7 +165,7 @@ describe("governed audit pipeline", () => {
     const agt07Blocked = events
       .filter((e) => e.type === "governance" && e.stage === "agent" && e.verdict.blocking.some((b) => b.id === "AGT-07"))
       .map((e) => (e as Extract<AuditEvent, { type: "governance" }>).agent);
-    expect(agt07Blocked).toEqual(expect.arrayContaining(["orchestrator", "aeo", "sxo"]));
+    expect(agt07Blocked).toEqual(expect.arrayContaining(["orchestrator", "ado", "sco"]));
     expect(payloads.every((p) => p.model !== "openai/gpt-oss-20b")).toBe(true); // nothing exceeded the full model
     expect(payloads.find((p) => p.system.includes("ORCHESTRATOR"))?.model).toBe("qwen/qwen3.8-27b"); // fell back
     expect(payloads).toHaveLength(7); // every agent still ran
@@ -190,8 +190,8 @@ describe("governed audit pipeline", () => {
     const picky: LLMClient = {
       provider: "fake",
       async complete(req) {
-        if (req.system.includes("SXO SPECIALIST")) {
-          const generation = 'Here you go: {"score": 80, "summary": "Fast and mobile friendly.", "findings": []}';
+        if (req.system.includes("SCO SPECIALIST")) {
+          const generation = 'Here you go: {"score": 80, "summary": "Clear entity schema.", "findings": []}';
           throw Object.assign(new Error("400 Failed to generate JSON. Please adjust your prompt."), {
             status: 400,
             error: { code: "json_validate_failed", failed_generation: generation },
@@ -201,8 +201,8 @@ describe("governed audit pipeline", () => {
       },
     };
     const { report } = await run(`${ORIGIN}/`, deps({ llm: picky }));
-    expect(report?.summaries.SXO).toBe("Fast and mobile friendly.");
-    expect(report?.scores.SXO.ai).toBe(80);
+    expect(report?.summaries.SCO).toBe("Clear entity schema.");
+    expect(report?.scores.SCO.ai).toBe(80);
   });
 
   it("stops calling the AI provider after a billing/auth error (circuit breaker)", async () => {

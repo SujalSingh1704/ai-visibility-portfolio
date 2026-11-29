@@ -10,7 +10,7 @@ export function llmsTxt(): string {
     "",
     `> ${profile.shortAnswer}`,
     "",
-    "This site is a personal portfolio and hosts Visibility Lab, a governed multi-agent AI auditor for SEO, GEO, AEO and SXO (in the assignment brief, ADO is covered by AEO and SCO by SXO). Full text of all articles: " +
+    "This site is a personal portfolio and hosts Visibility Lab, a governed multi-agent AI auditor for SEO, GEO, ADO (Agent Discovery Optimization) and SCO (Semantic Content Optimization). Full text of all articles: " +
       absoluteUrl("/llms-full.txt"),
     "",
     "## Main pages",

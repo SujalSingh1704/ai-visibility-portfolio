@@ -2,7 +2,7 @@
   "name": "ai-visibility-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio + Visibility Lab: a governed multi-agent AI auditor for SEO, GEO, AEO and SXO.",
+  "description": "Portfolio + Visibility Lab: a governed multi-agent AI auditor for SEO, GEO, ADO and SCO.",
   "engines": {
     "node": ">=20.9.0"
   },

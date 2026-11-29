@@ -9,7 +9,7 @@ export const metadata = pageMeta({
   title: "Visibility Lab: Multi-Agent SEO & GEO Auditor",
   absoluteTitle: true,
   description:
-    "Audit any web page for SEO, GEO, AEO and SXO with a governed team of AI agents. Every run is checked against a public rulebook first.",
+    "Audit any web page for SEO, GEO, ADO and SCO with a governed team of AI agents. Every run is checked against a public rulebook first.",
   path: "/lab",
 });
 
@@ -18,18 +18,18 @@ export default function LabPage() {
     <>
       <div className="mb-8">
         <div className="mb-2 text-sm font-medium uppercase tracking-wider text-accent">Visibility Lab</div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Audit any page for SEO, GEO, AEO and SXO</h1>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Audit any page for SEO, GEO, ADO and SCO</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
           Visibility Lab is a governed multi-agent AI auditor. Before anything runs it reads the{" "}
           <Link href="/governance" className="underline">
             rulebook
           </Link>{" "}
-          and checks your request against it. Then 37 deterministic checks and seven AI agents analyse the page. You can
+          and checks your request against it. Then 41 deterministic checks and seven AI agents analyse the page. You can
           watch every rule and agent below, live.
         </p>
         <p className="mt-3 max-w-3xl text-sm text-muted">
-          Assignment terms: ADO is covered by the AEO agent (Answer Engine Optimisation) and SCO by the SXO agent
-          (Search Experience Optimisation).
+          GEO is Generative Engine Optimization, ADO is Agent Discovery Optimization and SCO is Semantic Content
+          Optimization.
         </p>
       </div>
 

@@ -1,6 +1,6 @@
 # AI Visibility Portfolio + Visibility Lab
 
-A personal portfolio that is itself a working example of **SEO, GEO, AEO and SXO**, and that hosts
+A personal portfolio that is itself a working example of **SEO, GEO, ADO (Agent Discovery Optimization) and SCO (Semantic Content Optimization)**, and that hosts
 **Visibility Lab**: a **governed multi-agent AI auditor**. Paste any URL and seven AI agents (gpt-oss models on Groq)
 audit it, but only after a machine-readable **rulebook** has been read, validated and checked.
 
@@ -43,7 +43,7 @@ until the rulebook is approved by its owner (see HUMAN_TODO.md).
 app/                 pages, /api/audit (SSE), /api/governance, robots, sitemap, llms.txt, feed
 agents/              Groq/DeepSeek client, governed runner, prompts, pipeline (orchestrator → 4 specialists → optimiser ∥ critic)
 governance/          rulebook.yaml, schema, loader (fail-closed), engine, checks per stage
-tools/               SSRF-safe fetcher, robots.txt parser, extractor (PageFacts), 37 deterministic checks
+tools/               SSRF-safe fetcher, robots.txt parser, extractor (PageFacts), 41 deterministic checks
 content/             profile, projects, articles (typed: answer-first sections, FAQs, sources)
 scripts/             build gates (preflight, post-build crawl), site audit
 tests/               Vitest suites

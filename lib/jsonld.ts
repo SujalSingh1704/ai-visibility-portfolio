@@ -38,6 +38,12 @@ export function siteGraphLd() {
         name: `${profile.name} — Portfolio`,
         inLanguage: "en",
         publisher: { "@id": PERSON_ID() },
+        // ADO: tell agents what they can do here.
+        potentialAction: {
+          "@type": "UseAction",
+          name: "Audit a web page with Visibility Lab",
+          target: absoluteUrl("/lab"),
+        },
       },
       personLd(),
     ],
@@ -117,7 +123,7 @@ export function webAppLd() {
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Any (web browser)",
     description:
-      "A governed multi-agent AI auditor that scores any web page for SEO, GEO, AEO and SXO after a rulebook compliance check.",
+      "A governed multi-agent AI auditor that scores any web page for SEO, GEO, ADO and SCO after a rulebook compliance check.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     creator: { "@id": PERSON_ID() },
   };

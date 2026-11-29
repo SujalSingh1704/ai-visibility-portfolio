@@ -49,7 +49,7 @@ export interface Project {
 export interface InsightSection {
   /** Phrased as the question a reader would ask. */
   question: string;
-  /** 30–90-word direct answer shown first (AEO). */
+  /** 30–90-word direct answer shown first (GEO answer-first). */
   answer: string;
   body: string[];
   list?: string[];

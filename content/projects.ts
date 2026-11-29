@@ -9,13 +9,13 @@ export const projects: Project[] = [
     slug: "visibility-lab",
     title: "Visibility Lab",
     summary:
-      "A governed multi-agent AI auditor that scores any web page for SEO, GEO, AEO and SXO, checking a written rulebook before every step.",
+      "A governed multi-agent AI auditor that scores any web page for SEO, GEO, ADO and SCO, checking a written rulebook before every step.",
     problem:
       "Search is shifting from ten blue links to AI-written answers. Site owners now need to be found by search engines, quoted by generative engines and chosen by answer engines — and most audit tools only cover the first, while AI-powered tools rarely explain or constrain what their models do.",
     approach: [
       "A deterministic pipeline fetches the page through an SSRF-safe fetcher that respects robots.txt and extracts 60+ typed page facts.",
-      "Thirty-seven rule-based checks give each pillar a reproducible base score.",
-      "An orchestrator agent plans the audit; SEO, GEO, AEO and SXO specialist agents run in parallel on open-weight gpt-oss models served by Groq; a content optimiser drafts fixes while a critic agent verifies every finding against the measured facts.",
+      "Forty-one rule-based checks give each pillar a reproducible base score.",
+      "An orchestrator agent plans the audit; SEO, GEO, ADO and SCO specialist agents run in parallel on open-weight gpt-oss models served by Groq; a content optimiser drafts fixes while a critic agent verifies every finding against the measured facts.",
       "A YAML rulebook is read and validated before every run. Pre-run, per-agent and output gates enforce it, and the system fails closed if the rulebook is invalid, unapproved or overdue for review.",
       "The same rulebook gates deployment: the build crawls the generated site and refuses to ship pages that break a rule.",
     ],

@@ -1,12 +1,12 @@
 <!-- GENERATED from governance/rulebook.yaml by scripts/governance-preflight.ts — do not edit by hand. -->
 
-# Visibility Lab Rulebook v1.1.0
+# Visibility Lab Rulebook v1.2.0
 
 - **Owner:** Sujal
 - **Drafted by:** Sujal
 - **Approval:** approved by Sujal on 2026-11-29
 - **Review every:** 90 days (next due 2027-02-27)
-- **SHA-256:** `4b5c278092c35977364fd5589b46fe123911c3527e75c741cbc53631a9f12df7`
+- **SHA-256:** `5f57a59cf2c61a35a8ac2e56ab4f0cba344a77cc8374ba087cdaedf398800f4f`
 
 **Core** rules are invariants enforced in code: the rulebook cannot remove them or downgrade them from `block`.
 
@@ -28,8 +28,8 @@
 | orchestrator | yes | openai/gpt-oss-20b | off | 500 | none |
 | seo | yes | openai/gpt-oss-120b | off | 1200 | none |
 | geo | yes | openai/gpt-oss-120b | off | 1200 | none |
-| aeo | yes | openai/gpt-oss-20b | off | 1000 | none |
-| sxo | yes | openai/gpt-oss-20b | off | 1000 | none |
+| ado | yes | openai/gpt-oss-20b | off | 1000 | none |
+| sco | yes | openai/gpt-oss-20b | off | 1000 | none |
 | optimiser | yes | qwen/qwen3.8-27b | off | 900 | none |
 | critic | yes | openai/gpt-oss-120b | on (low) | 900 | none |
 
@@ -91,7 +91,7 @@
 | ID | Rule | Why | Check | Severity |
 |---|---|---|---|---|
 | CONTENT-01 | Articles cite at least 2 sources | GEO — citations make content more citable and trustworthy. | `articles_have_sources` `{"min":2}` | block |
-| CONTENT-02 | Articles answer questions directly | AEO — each section is a question with a 30–90-word direct answer. | `articles_answer_first` `{"min_words":30,"max_words":90}` | block |
-| CONTENT-03 | Articles include an FAQ | AEO — structured Q&A for answer engines. | `articles_have_faq` `{"min":3}` | block |
+| CONTENT-02 | Articles answer questions directly | GEO — each section is a question with a 30–90-word direct answer that AI engines can quote. | `articles_answer_first` `{"min_words":30,"max_words":90}` | block |
+| CONTENT-03 | Articles include an FAQ | SCO — structured Q&A that machines can read. | `articles_have_faq` `{"min":3}` | block |
 | CONTENT-04 | Content descriptions are 70–160 characters | Same limits as SITE-02, caught earlier. | `content_descriptions` `{"min":70,"max":160}` | block |
 | CONTENT-05 | Profile placeholders replaced | The portfolio should describe a real person before launch. | `profile_complete` | warn |

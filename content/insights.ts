@@ -2,67 +2,67 @@ import type { Insight } from "./types";
 
 /**
  * Articles are structured data, not free text: every section is a question with a
- * 30–90-word direct answer (AEO), and every article needs sources (GEO) and FAQs.
+ * 30–90-word direct answer (GEO), and every article needs sources (GEO) and FAQs (SCO).
  * The build enforces this through rules CONTENT-01…04. Edit freely in your own voice.
  */
 export const insights: Insight[] = [
   {
-    slug: "seo-aeo-geo-sxo-differences",
-    title: "SEO vs AEO vs GEO vs SXO: What's the Difference?",
+    slug: "seo-geo-ado-sco-differences",
+    title: "SEO vs GEO vs ADO vs SCO: What's the Difference?",
     description:
-      "SEO, AEO, GEO and SXO compared: what each one optimises for, which signals matter most, and how to apply all four to a single website.",
+      "SEO, GEO, ADO and SCO compared: what each one optimises for, which signals matter most, and how to apply all four to a single website.",
     datePublished: "2026-11-29",
     dateModified: "2026-11-29",
     tldr:
-      "SEO earns rankings in search results, AEO earns the direct answer, GEO earns citations inside AI-generated answers, and SXO makes sure the visitor who arrives is satisfied. They overlap heavily: one well-structured, fast, honest page can serve all four.",
-    keywords: ["SEO", "AEO", "GEO", "SXO", "AI search", "answer engines"],
+      "SEO earns rankings in search results, GEO earns citations inside AI-generated answers, ADO lets AI agents find and use the site, and SCO makes its meaning machine-readable. They overlap heavily: one well-structured, honest page can serve all four.",
+    keywords: ["SEO", "GEO", "ADO", "SCO", "AI search", "AI agents", "structured data"],
     sections: [
       {
         question: "What is SEO?",
         answer:
-          "Search Engine Optimisation (SEO) is the practice of making pages easy for search engines to crawl, understand and rank for relevant queries. It covers technical health (indexability, speed, HTTPS, sitemaps), on-page signals (titles, headings, internal links, structured data) and off-page reputation such as links from trusted sites.",
+          "Search Engine Optimization (SEO) is the practice of making pages easy for search engines to crawl, understand and rank for relevant queries. It covers technical health (indexability, speed, HTTPS, mobile layout, sitemaps), on-page signals (titles, headings, internal links) and off-page reputation such as links from trusted sites.",
         body: [
-          "SEO is still the foundation of the other three disciplines. If a crawler cannot fetch and index a page, no answer engine or generative engine will ever see it either.",
+          "SEO is still the foundation of the other three disciplines. If a crawler cannot fetch and index a page, no generative engine or AI agent will ever see it either.",
           "Google's own starter guide stresses helpful, people-first content and clean technical basics over tricks, and its spam policies explicitly penalise tactics such as keyword stuffing, cloaking and link schemes.",
         ],
       },
       {
-        question: "What is AEO (Answer Engine Optimisation)?",
+        question: "What is GEO (Generative Engine Optimization)?",
         answer:
-          "Answer Engine Optimisation (AEO) shapes content so that search features and voice assistants can lift a direct answer from it. In practice that means question-style headings, a 40–60-word answer immediately after each question, lists and tables for steps and comparisons, and honest Q&A structured data where the page genuinely contains questions and answers.",
-        body: [
-          "AEO targets featured snippets, \"People also ask\" boxes and voice responses — places where the engine answers on the results page itself.",
-          "One nuance matters: since August 2023 Google only shows FAQ rich results for well-known, authoritative government and health websites, and it removed HowTo rich results. FAQPage markup is still useful because answer engines and large language models read structured Q&A, but it should not be added in the hope of a guaranteed visual enhancement.",
-        ],
-      },
-      {
-        question: "What is GEO (Generative Engine Optimisation)?",
-        answer:
-          "Generative Engine Optimisation (GEO) aims to make content visible and cited inside AI-generated answers from tools such as ChatGPT search, Perplexity, Gemini, Claude and Google's AI Overviews. It favours quotable facts, cited sources, clear entity information and content that AI crawlers are allowed to read without running JavaScript.",
+          "Generative Engine Optimization (GEO) aims to make content visible and cited inside AI-generated answers from tools such as ChatGPT search, Perplexity, Gemini, Claude and Google's AI Overviews. It favours answer-first sections, quotable facts, cited sources, named authors and content that AI crawlers can read without running JavaScript.",
         body: [
           "The term comes from a 2023 research paper by Aggarwal and colleagues, later presented at KDD 2024. Testing nine content strategies on a benchmark of 10,000 queries, the authors found that adding citations, quotations and statistics increased a source's visibility in generative answers by up to about 40%, while keyword stuffing did not help.",
-          "Practical GEO signals include allowing AI crawlers such as GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot in robots.txt, publishing an llms.txt file, and describing people and organisations with schema.org markup that links to their profiles through sameAs.",
+          "Practical GEO signals include allowing AI crawlers such as GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot in robots.txt, phrasing headings as questions, and following each one with a 40–60-word answer that an AI can quote whole.",
         ],
       },
       {
-        question: "What is SXO (Search Experience Optimisation)?",
+        question: "What is ADO (Agent Discovery Optimization)?",
         answer:
-          "Search Experience Optimisation (SXO) joins SEO with user experience. It asks whether the visitor who clicks a result is actually satisfied: the page must load quickly, work on a phone, be readable and accessible, match the searcher's intent, and offer an obvious next step such as contacting the author or trying a tool.",
+          "Agent Discovery Optimization (ADO) makes a website discoverable and usable by AI agents, not just readable by search crawlers. It covers an llms.txt map of key pages, robots.txt rules that let user-triggered agents in, machine-readable feeds, schema actions that say what can be done on the site, and forms and links that agents can operate.",
         body: [
-          "Google's Core Web Vitals give SXO measurable targets: a Largest Contentful Paint of 2.5 seconds or less, an Interaction to Next Paint of 200 milliseconds or less, and a Cumulative Layout Shift of 0.1 or less, measured at the 75th percentile of page loads.",
-          "SXO also covers intent match. A recruiter searching a person's name wants a summary, proof of work and a contact route — not a wall of text.",
+          "Assistants increasingly browse on a person's behalf, using user agents such as ChatGPT-User, Claude-User and Perplexity-User. If robots.txt blocks them, or a form field has no label, the agent cannot complete the task it was asked to do.",
+          "Useful ADO signals include a published /llms.txt, a Sitemap line in robots.txt, an RSS or JSON feed declared with rel=\"alternate\", potentialAction in schema.org markup, and <main> and <nav> landmarks that show where content and navigation live.",
         ],
       },
       {
-        question: "How do SEO, AEO, GEO and SXO fit together?",
+        question: "What is SCO (Semantic Content Optimization)?",
         answer:
-          "Think of them as one funnel. SEO gets the page discovered and indexed, AEO wins the direct answer, GEO earns a citation when an AI writes the answer instead, and SXO converts the visitor who clicks through. Most improvements help several pillars at once, which is why auditing all four together is efficient.",
+          "Semantic Content Optimization (SCO) makes the meaning of content explicit to machines. Instead of leaving engines to guess, it describes the page's entities, types and relationships with structured data: who wrote it, what kind of page it is, where it sits in the site, and which profiles elsewhere refer to the same person or organisation.",
+        body: [
+          "The main tool is schema.org vocabulary written as JSON-LD: a Person or Organization entity linked to its other profiles through sameAs, a typed page such as Article or ProfilePage, BreadcrumbList for hierarchy, and FAQPage where the page genuinely contains questions and answers.",
+          "One nuance matters: since August 2023 Google only shows FAQ rich results for well-known, authoritative government and health websites. FAQPage markup is still useful because language models read structured Q&A, but it should not be added in the hope of a guaranteed visual enhancement.",
+        ],
+      },
+      {
+        question: "How do SEO, GEO, ADO and SCO fit together?",
+        answer:
+          "Think of them as layers. SEO gets the page discovered and indexed, SCO tells machines exactly what it means, GEO earns a citation when an AI writes the answer, and ADO lets an agent act on the site for a person. Most improvements help several pillars at once, which is why auditing all four together is efficient.",
         body: ["Here is how a single change can serve multiple pillars:"],
         list: [
-          "A clear, descriptive title and H1 help SEO and tell answer engines what the page is about.",
-          "A 50-word definition near the top serves AEO snippets and gives LLMs a quotable sentence for GEO.",
-          "Sourced statistics build trust with readers (SXO) and raise citation likelihood (GEO).",
-          "Server-rendered, fast pages help crawlers (SEO, GEO) and visitors (SXO).",
+          "A clear, descriptive title and H1 help SEO and tell generative engines what the page is about.",
+          "Person schema with sameAs (SCO) helps engines attribute quotes to the right author (GEO).",
+          "An llms.txt file and an RSS feed (ADO) give agents and AI crawlers a short path to your best content (GEO).",
+          "Server-rendered, labelled, landmark-structured pages help crawlers (SEO), agents (ADO) and readers alike.",
         ],
       },
     ],
@@ -72,19 +72,20 @@ export const insights: Insight[] = [
         a: "No. Generative engines still rely on crawled, indexable content, so SEO remains the foundation. GEO adds practices that make that content easier for AI systems to quote and attribute.",
       },
       {
-        q: "Does FAQ schema still help in 2026?",
-        a: "It rarely produces a Google rich result unless you are an authoritative government or health site, but answer engines and LLMs can still use well-formed Q&A markup to understand the page.",
+        q: "Is llms.txt an official standard?",
+        a: "Not yet. It is a proposed convention from llmstxt.org: a Markdown file at /llms.txt that lists a site's key pages for language models. It is cheap to publish and harmless if ignored.",
       },
       {
         q: "Which pillar should a new website focus on first?",
-        a: "Technical SEO and SXO basics first — indexable, fast, mobile-friendly pages with clear titles. Then add AEO structure and GEO signals such as sources, statistics and entity markup.",
+        a: "Technical SEO first — indexable, fast, mobile-friendly pages with clear titles. Then add SCO markup for the main entity, GEO structure and sources, and ADO files such as llms.txt and a feed.",
       },
     ],
     sources: [
       { label: "Google Search Central — SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" },
-      { label: "Google Search Central — Changes to HowTo and FAQ rich results (Aug 2023)", url: "https://developers.google.com/search/blog/2023/08/howto-faq-changes" },
       { label: "Aggarwal et al. — GEO: Generative Engine Optimization (arXiv:2311.09735)", url: "https://arxiv.org/abs/2311.09735" },
-      { label: "web.dev — Web Vitals", url: "https://web.dev/articles/vitals" },
+      { label: "llmstxt.org — The /llms.txt file proposal", url: "https://llmstxt.org/" },
+      { label: "Google Search Central — Introduction to structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" },
+      { label: "Google Search Central — Changes to HowTo and FAQ rich results (Aug 2023)", url: "https://developers.google.com/search/blog/2023/08/howto-faq-changes" },
     ],
   },
   {
@@ -170,7 +171,7 @@ export const insights: Insight[] = [
     slug: "governed-multi-agent-seo-auditor",
     title: "How I Built a Governed Multi-Agent SEO Auditor",
     description:
-      "Inside Visibility Lab: how seven AI agents audit a page for SEO, GEO, AEO and SXO, and how a rulebook governs every step before it runs.",
+      "Inside Visibility Lab: how seven AI agents audit a page for SEO, GEO, ADO and SCO, and how a rulebook governs every step before it runs.",
     datePublished: "2026-11-29",
     dateModified: "2026-11-29",
     tldr:
@@ -180,7 +181,7 @@ export const insights: Insight[] = [
       {
         question: "What is Visibility Lab?",
         answer:
-          "Visibility Lab is a public tool on this site that audits any web page for search visibility across four pillars: SEO, GEO, AEO and SXO. You paste a URL, a governance gate checks the request against a written rulebook, and then a team of AI agents analyses the page and returns scores, prioritised findings and ready-to-paste fixes.",
+          "Visibility Lab is a public tool on this site that audits any web page for search visibility across four pillars: SEO, GEO, ADO and SCO. You paste a URL, a governance gate checks the request against a written rulebook, and then a team of AI agents analyses the page and returns scores, prioritised findings and ready-to-paste fixes.",
         body: [
           "Every audit streams a live trace: which rules were checked, which agents ran, how many tokens they used and what the critic removed. The trace can be downloaded as JSON.",
         ],
@@ -192,7 +193,7 @@ export const insights: Insight[] = [
         body: ["The roster:"],
         list: [
           "Orchestrator — classifies the page and infers target queries.",
-          "SEO, GEO, AEO and SXO specialists — score their pillar and add expert findings.",
+          "SEO, GEO, ADO and SCO specialists — score their pillar and add expert findings.",
           "Content optimiser — drafts a better title, description, answer block, FAQs and JSON-LD.",
           "Critic — drops findings whose evidence does not match the measured page facts and sets priorities.",
         ],

@@ -10,13 +10,14 @@
 
 meta:
   id: visibility-lab-rulebook
-  version: 1.1.0
+  version: 1.2.0
   owner: "Sujal"
   drafted_by: "Sujal"
   # AI-drafted rules are NOT enforced until a human approves them.
   # To approve: set status: approved, approved_by: "<your name>", approved_on: YYYY-MM-DD
-  # v1.0.0 was approved by Sujal Kumar Singh on 2026-11-29 (DeepSeek). v1.1.0 switches the AI
-  # provider to Groq and adds AGT-07, so it needs a fresh owner approval.
+  # v1.0.0 was approved by Sujal Kumar Singh on 2026-11-29 (DeepSeek). v1.1.0 switched the AI
+  # provider to Groq and added AGT-07. v1.2.0 replaces the AEO/SXO agents with ADO (Agent
+  # Discovery Optimization) and SCO (Semantic Content Optimization); approved by the owner in chat on 2026-11-29.
   approval:
     status: approved
     approved_by: "Sujal"
@@ -105,8 +106,8 @@ agent_policy:
   # When a model is full (AGT-07), the agent moves to its next allow-listed fallback model.
   agents:
     orchestrator: { enabled: true, tools: [], max_tokens: 500, fallback_models: [qwen/qwen3.8-27b] }
-    aeo:          { enabled: true, tools: [], fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-120b] }
-    sxo:          { enabled: true, tools: [], fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-120b] }
+    ado:          { enabled: true, tools: [], fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-120b] }
+    sco:          { enabled: true, tools: [], fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-120b] }
     seo:          { enabled: true, tools: [], model: openai/gpt-oss-120b, max_tokens: 1200, fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-20b] }
     geo:          { enabled: true, tools: [], model: openai/gpt-oss-120b, max_tokens: 1200, fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-20b] }
     optimiser:    { enabled: true, tools: [], model: qwen/qwen3.8-27b, max_tokens: 900, fallback_models: [openai/gpt-oss-120b, openai/gpt-oss-20b] }
@@ -210,7 +211,7 @@ site_rules:
 # ── Build-time: checked on source content before compiling ──────────────────
 content_rules:
   - { id: CONTENT-01, title: Articles cite at least 2 sources, why: GEO — citations make content more citable and trustworthy., check: articles_have_sources, params: { min: 2 }, severity: block }
-  - { id: CONTENT-02, title: Articles answer questions directly, why: AEO — each section is a question with a 30–90-word direct answer., check: articles_answer_first, params: { min_words: 30, max_words: 90 }, severity: block }
-  - { id: CONTENT-03, title: Articles include an FAQ, why: AEO — structured Q&A for answer engines., check: articles_have_faq, params: { min: 3 }, severity: block }
+  - { id: CONTENT-02, title: Articles answer questions directly, why: GEO — each section is a question with a 30–90-word direct answer that AI engines can quote., check: articles_answer_first, params: { min_words: 30, max_words: 90 }, severity: block }
+  - { id: CONTENT-03, title: Articles include an FAQ, why: SCO — structured Q&A that machines can read., check: articles_have_faq, params: { min: 3 }, severity: block }
   - { id: CONTENT-04, title: Content descriptions are 70–160 characters, why: "Same limits as SITE-02, caught earlier.", check: content_descriptions, params: { min: 70, max: 160 }, severity: block }
   - { id: CONTENT-05, title: Profile placeholders replaced, why: The portfolio should describe a real person before launch., check: profile_complete, severity: warn }

@@ -4,12 +4,12 @@ Raw material for your report and viva. **Write the report in your own words.** U
 
 ## Suggested report outline (≈ 10–15 pages)
 
-1. **Introduction**: search is shifting from ranked links to AI-written answers; the goal is a public site that applies and measures SEO, GEO, AEO and SXO, with governed multi-agent AI.
-2. **Background**: define the four pillars (see `/insights/seo-aeo-geo-sxo-differences`). Cite the GEO paper (Aggarwal et al., arXiv:2311.09735, KDD 2024), Google Search Central, and web.dev Core Web Vitals.
-3. **Requirements**: public URL; SEO/GEO/AEO/SXO; multi-agent architecture; a rulebook read and checked *before* anything runs.
+1. **Introduction**: search is shifting from ranked links to AI-written answers; the goal is a public site that applies and measures SEO, GEO, ADO and SCO, with governed multi-agent AI.
+2. **Background**: define the four pillars (see `/insights/seo-geo-ado-sco-differences`). Cite the GEO paper (Aggarwal et al., arXiv:2311.09735, KDD 2024), Google Search Central, llmstxt.org and schema.org.
+3. **Requirements**: public URL; SEO/GEO/ADO/SCO; multi-agent architecture; a rulebook read and checked *before* anything runs.
 4. **Architecture**: three layers (governance, tools, agents); pipeline diagram (`/architecture`, IMPLEMENTATION_PLAN §4); agent roster and typed contracts.
 5. **Governance design**: rulebook structure; five enforcement points (rulebook load, pre-run, per-agent, output, build); core invariants; human approval and review expiry; audit log with the rulebook SHA-256; mapping to NIST AI RMF (IMPLEMENTATION_PLAN §5.5).
-6. **Implementation**: Next.js/TypeScript, the Groq API with OpenAI's open-weight gpt-oss models (JSON mode, reasoning effort per agent, per-model rate-limit reservations), Zod validation with a repair retry, SSRF-safe fetcher, robots.txt parser, 37 deterministic checks, server-sent-event streaming.
+6. **Implementation**: Next.js/TypeScript, the Groq API with OpenAI's open-weight gpt-oss models (JSON mode, reasoning effort per agent, per-model rate-limit reservations), Zod validation with a repair retry, SSRF-safe fetcher, robots.txt parser, 41 deterministic checks, server-sent-event streaming.
 7. **How the site applies each pillar**: table in IMPLEMENTATION_PLAN §6, plus screenshots (view-source JSON-LD, `/llms.txt`, `/robots.txt`).
 8. **Testing and results**: 82 automated tests; governed build output (12/12 site rules); Lighthouse and PageSpeed; Rich Results and Schema validators; Search Console indexing; Lab self-audit scores; GEO before/after prompt table.
 9. **Limitations and future work**: GEO effects are slow and hard to attribute; in-memory state without Upstash; heuristic readability; no JavaScript rendering of audited pages; ideas such as a PageSpeed API integration, scheduled self-audits, more languages.
@@ -40,7 +40,7 @@ Raw material for your report and viva. **Write the report in your own words.** U
 
 **What stops someone from weakening the rules?** Core invariants: the loader rejects a rulebook that removes the SSRF guard, consent, robots, no-tools, PII, evidence, black-hat or score-bound checks, or downgrades them to `warn`. Changes also need a version bump and owner approval, and every run logs the rulebook's SHA-256.
 
-**How do you stop the AI inventing problems?** Base scores come from 37 deterministic checks. The AI can move a pillar by at most ±15 (OUT-05). Every finding must cite a measured PageFacts field (OUT-01). The critic drops unsupported AI findings but cannot drop measured ones. Output rules remove black-hat advice and guarantees.
+**How do you stop the AI inventing problems?** Base scores come from 41 deterministic checks. The AI can move a pillar by at most ±15 (OUT-05). Every finding must cite a measured PageFacts field (OUT-01). The critic drops unsupported AI findings but cannot drop measured ones. Output rules remove black-hat advice and guarantees.
 
 **What is SSRF and how is it prevented?** Server-side request forgery means tricking the server into fetching internal addresses, such as cloud metadata at 169.254.169.254. The fetcher accepts only http(s) on ports 80/443, rejects internal hostnames and credentials in URLs, checks every DNS answer, re-checks after every redirect, and re-checks the IP again *at connect time* (which defeats DNS rebinding).
 
@@ -52,8 +52,8 @@ Raw material for your report and viva. **Write the report in your own words.** U
 
 **Why doesn't your FAQ schema produce Google rich results?** Since August 2023 Google shows FAQ rich results only for authoritative government and health sites. We keep FAQPage because answer engines and LLMs still read structured Q&A.
 
-**Difference between SEO, AEO, GEO and SXO, with an example from your site?**
+**Difference between SEO, GEO, ADO and SCO, with an example from your site?**
 - SEO: unique titles and descriptions, sitemap, canonical URLs.
-- AEO: question headings with 40–60-word answers, FAQPage.
-- GEO: llms.txt, AI-crawler policy, Person schema with sameAs, cited sources.
-- SXO: fast static pages, accessibility, clear calls to action.
+- ADO (Agent Discovery Optimization): llms.txt, robots.txt that admits user-triggered agents, an RSS feed, potentialAction in schema, labelled forms and landmarks.
+- GEO (Generative Engine Optimization): AI-crawler policy, question headings with 40–60-word answers, cited sources and statistics.
+- SCO (Semantic Content Optimization): Person/WebSite JSON-LD graph, typed pages, BreadcrumbList, FAQPage.

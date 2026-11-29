@@ -10,7 +10,7 @@
 | 0. Setup (Node.js 26 LTS, Git, project scaffold) | ✅ done |
 | 1. Portfolio + SEO foundation | ✅ built and verified locally; awaiting your deploy (HUMAN_TODO) |
 | 2. Governance core + build gates | ✅ done; the rulebook ships as a **draft** awaiting your approval |
-| 3. Tools layer (SSRF-safe fetcher, robots, extractor, 37 checks) | ✅ done; tested against live sites |
+| 3. Tools layer (SSRF-safe fetcher, robots, extractor, 41 checks) | ✅ done; tested against live sites |
 | 4. Multi-agent pipeline on Groq | ✅ done; verified live on Groq (7 agents, ~5 s, no rate-limit errors) |
 | 5. Lab UI with live trace | ✅ done |
 | 6. Content, architecture and governance pages | ✅ done; profile needs your details |
@@ -25,8 +25,8 @@ live smoke test (example.com and MDN audited; `127.0.0.1` blocked by PRE-02; Goo
 
 One public website (`https://<you>.vercel.app`) with two halves:
 
-1. **Your portfolio**, built as a showcase of SEO, GEO, AEO and SXO. The techniques are *implemented* on it and *checked* on every build.
-2. **Visibility Lab** (`/lab`), a **governed multi-agent AI auditor**. Paste a URL and seven AI agents (gpt-oss and Qwen models on Groq) audit it (Orchestrator → SEO, GEO, AEO and SXO specialists → Content Optimiser ∥ Critic). Before anything runs, the **rulebook is read, validated and checked**. Every run streams a live trace of rules and agents.
+1. **Your portfolio**, built as a showcase of SEO, GEO, ADO and SCO. The techniques are *implemented* on it and *checked* on every build.
+2. **Visibility Lab** (`/lab`), a **governed multi-agent AI auditor**. Paste a URL and seven AI agents (gpt-oss and Qwen models on Groq) audit it (Orchestrator → SEO, GEO, ADO and SCO specialists → Content Optimiser ∥ Critic). Before anything runs, the **rulebook is read, validated and checked**. Every run streams a live trace of rules and agents.
 
 The same rulebook guards **deployment**. The build crawls the generated site, and a page that breaks a rule stops the deploy.
 
@@ -39,8 +39,8 @@ The same rulebook guards **deployment**. The build crawls the generated site, an
 | SEO | Search Engine Optimisation | Site + SEO agent |
 | AI | AI-driven system, and optimisation for AI search | Lab + Content Optimiser |
 | GEO | Generative Engine Optimisation (being cited in AI answers) | Site + GEO agent |
-| ADO | **AEO**, Answer Engine Optimisation ✅ confirmed | Site + AEO agent |
-| SCO | **SXO**, Search Experience Optimisation ✅ confirmed | Site + SXO agent |
+| ADO | **Agent Discovery Optimization**: AI agents can find, read and act on the site ✅ confirmed | Site + ADO agent |
+| SCO | **Semantic Content Optimization**: meaning made machine-readable (schema, entities, structure) ✅ confirmed | Site + SCO agent |
 | Multi-agent + architecture | 7 agents with typed contracts, orchestrator, critic | `/lab`, `/architecture` |
 | Rulebook + governance, checked before running | YAML rulebook, read before every audit and build; fail-closed | `/governance`, build gates |
 
@@ -60,14 +60,14 @@ The same rulebook guards **deployment**. The build crawls the generated site, an
 
 | Route | Purpose | Pillars shown |
 |---|---|---|
-| `/` | Hero, 50-word "who I am" answer, featured project, latest insights, FAQ | SEO, AEO, GEO |
+| `/` | Hero, 50-word "who I am" answer, featured project, latest insights, FAQ | SEO, GEO, SCO |
 | `/about` | Bio, skills, education, links; `ProfilePage` + `Person` JSON-LD with `sameAs` | GEO |
-| `/projects`, `/projects/[slug]` | Case studies (question-led sections) | SEO, SXO |
-| `/insights`, `/insights/[slug]` | 3 answer-first articles with sources and FAQs | AEO, GEO |
+| `/projects`, `/projects/[slug]` | Case studies (question-led sections) | SEO, SCO |
+| `/insights`, `/insights/[slug]` | 3 answer-first articles with sources and FAQs | GEO, SCO |
 | `/lab` | Visibility Lab with the live pipeline and governance trace | AI, all four pillars |
 | `/architecture` | How the system works | Grader evidence |
 | `/governance` | Rulebook (version, owner, approval, hash), all rules, live status, run log | Grader evidence |
-| `/contact` | Contact links | SXO |
+| `/contact` | Contact links | ADO |
 | `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/feed.xml`, `/opengraph-image` | Machine-readable surface | SEO, GEO |
 
 ---
@@ -90,9 +90,9 @@ flowchart TB
   end
 
   subgraph AG["② Agent layer (/api/audit, streamed over SSE)"]
-    PRE{{Pre-run gate}} --> F[Fetcher tool] --> X[Extractor → PageFacts] --> H[37 deterministic checks]
+    PRE{{Pre-run gate}} --> F[Fetcher tool] --> X[Extractor → PageFacts] --> H[41 deterministic checks]
     H --> O[Orchestrator]
-    O --> S1[SEO] & S2[GEO] & S3[AEO] & S4[SXO]
+    O --> S1[SEO] & S2[GEO] & S3[ADO] & S4[SCO]
     S1 & S2 & S3 & S4 --> CO[Content Optimiser] & CR[Critic]
     CO & CR --> POST{{Output gate}} --> R[Report]
   end
@@ -121,7 +121,7 @@ sequenceDiagram
   alt blocked
     GOV-->>U: ⛔ rule IDs + reasons
   end
-  API->>T: safeFetch + robots + llms.txt + sitemap → PageFacts → 37 checks
+  API->>T: safeFetch + robots + llms.txt + sitemap → PageFacts → 41 checks
   API->>GOV: authorise orchestrator (AGT-01…06)
   API->>AG: Orchestrator → plan
   par 4 specialists
@@ -129,9 +129,9 @@ sequenceDiagram
   and
     API->>AG: GEO
   and
-    API->>AG: AEO
+    API->>AG: ADO
   and
-    API->>AG: SXO
+    API->>AG: SCO
   end
   par review
     API->>AG: Content Optimiser
@@ -150,9 +150,9 @@ sequenceDiagram
 | 0 | Governance engine | Code | `Verdict {passed, blocking[], warnings[]}` per stage |
 | 1 | Fetcher | Code | Page, robots.txt, llms.txt, sitemap (SSRF-safe) |
 | 2 | Extractor | Code | `PageFacts` (60+ typed fields; PII-redacted text sample) |
-| 3 | 37 checks | Code | Base score per pillar + measured findings |
+| 3 | 41 checks | Code | Base score per pillar + measured findings |
 | 4 | Orchestrator | `gpt-oss-20b` on Groq | `AuditPlan`: page type, intent, target queries, focus per pillar |
-| 5–8 | SEO / GEO (on `gpt-oss-120b`), AEO / SXO (on `gpt-oss-20b`) | Run in parallel | Score 0–100, summary, ≤ 4 evidence-backed findings |
+| 5–8 | SEO / GEO (on `gpt-oss-120b`), ADO / SCO (on `gpt-oss-20b`) | Run in parallel | Score 0–100, summary, ≤ 4 evidence-backed findings |
 | 9 | Content Optimiser | `qwen3.8-27b` on Groq | Title, meta description, answer block, 3 FAQs, JSON-LD |
 | 10 | Critic | `gpt-oss-120b`, reasoning | Keep or drop with reasons; priorities. It may drop AI findings, never measured ones |
 | 11 | Reporter | Code | Final report, Markdown/JSON export, audit log |
@@ -169,7 +169,7 @@ Agents have **no tools**. Only deterministic code touches the network (rule AGT-
 ### 4.4b Working within Groq's free-tier limits
 
 Groq's free tier allows **8,000 tokens per minute per model**. One audit needs about 10–13K tokens, so:
-- **Three models share the load.** `gpt-oss-120b` reasons in fewer tokens, so it takes the heavier SEO, GEO and critic work; `gpt-oss-20b` takes the planner, AEO and SXO; `qwen3.8-27b` writes the fixes.
+- **Three models share the load.** `gpt-oss-120b` reasons in fewer tokens, so it takes the heavier SEO, GEO and critic work; `gpt-oss-20b` takes the planner, ADO and SCO; `qwen3.8-27b` writes the fixes.
 - **Rule AGT-07 reserves each call's tokens first** (input estimate + `max_tokens`) in a per-model token bucket that drains at 8K/60 per second, like Groq's own limiter. The rulebook budgets 6,800 per model, leaving 15% headroom. Unused tokens are released when the call ends.
 - **Governed fallback.** If an agent's model is full, it moves to the next allow-listed fallback model in the rulebook. If every model is full (for example, two audits in the same minute), the agent is skipped with "try again in a minute", so Groq never has to reject us.
 - **Short inputs.** Each specialist sees only its pillar's page facts plus a 250-word excerpt, and the critic sees only titles and the measured values it must verify.
@@ -177,7 +177,7 @@ Groq's free tier allows **8,000 tokens per minute per model**. One audit needs a
 
 ### 4.5 Scoring
 
-`final = base (37 weighted checks) + clamp(AI score − base, ±15)`, enforced again by output rule OUT-05.
+`final = base (41 weighted checks) + clamp(AI score − base, ±15)`, enforced again by output rule OUT-05.
 Scores are reproducible because the AI can only nudge them.
 
 ---
@@ -238,8 +238,8 @@ is stored in Upstash Redis when configured, otherwise in memory, and shown on `/
 |---|---|---|---|
 | SEO | Per-page titles, descriptions and canonicals; sitemap; robots; semantic HTML; one H1; internal links; OG images; RSS | SEO agent + 13 checks | SITE rules, Lighthouse, Search Console |
 | GEO | `llms.txt` + `llms-full.txt`; robots allows GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended…; `Person`/`WebSite` graph with `sameAs`; cited sources; statistics; dates; server-rendered text | GEO agent + 10 checks | SITE-09/10, schema validator, AI prompt panel |
-| AEO | Question H2s with 30–90-word answers (enforced by CONTENT-02); TL;DR; lists; `FAQPage` | AEO agent + 6 checks | Rich Results Test, CONTENT rules |
-| SXO | Static pages, system fonts, tiny JS outside the Lab, mobile-first, skip link, focus styles, dark mode, clear calls to action | SXO agent + 8 checks | PageSpeed, Lighthouse CI |
+| ADO | `llms.txt` + `llms-full.txt`; robots.txt allows user-triggered agents (ChatGPT-User, Claude-User, Perplexity-User) and declares the sitemap; RSS feed advertised on every page; `potentialAction` in the WebSite schema; labelled forms, `<main>`/`<nav>` landmarks | ADO agent + 8 checks | SITE-09, Lab self-audit |
+| SCO | `Person`/`WebSite` graph with `@id`s (`sameAs` once profile links are added); typed pages (`ProfilePage`, `Article`…); `BreadcrumbList`; `FAQPage`; definitions, lists and tables | SCO agent + 8 checks | Schema validator, Rich Results Test, SITE-06 |
 
 FAQ rich results have been limited to authoritative government and health sites since August 2023; we still use `FAQPage` for answer engines and LLMs.
 
@@ -281,7 +281,7 @@ tests/          governance/, tools/, agents/ (82 tests)
 
 | Model | Input | Output | Used for |
 |---|---|---|---|
-| `openai/gpt-oss-20b` | $0.075 | $0.30 | Planner, AEO, SXO |
+| `openai/gpt-oss-20b` | $0.075 | $0.30 | Planner, ADO, SCO |
 | `openai/gpt-oss-120b` | $0.15 | $0.60 | SEO, GEO, critic |
 | `qwen/qwen3.8-27b` (preview) | $0.80 | $4.00 | Content optimiser |
 

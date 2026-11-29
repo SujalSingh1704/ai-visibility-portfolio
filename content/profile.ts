@@ -11,7 +11,7 @@ export const profile: Profile = {
   headline: "Data pipelines, analytics and governed AI agents",
   location: "Pune, India",
   shortAnswer:
-    "Sujal Kumar Singh is a data analyst and AI engineer based in Pune, India, with a B.Tech in Computer Science & Engineering (2022–2026). Work spans ETL pipelines into Snowflake, Power BI dashboards, RLHF training of AI models with Scale AI, and Visibility Lab — a governed multi-agent auditor for SEO, GEO, AEO and SXO.",
+    "Sujal Kumar Singh is a data analyst and AI engineer based in Pune, India, with a B.Tech in Computer Science & Engineering (2022–2026). Work spans ETL pipelines into Snowflake, Power BI dashboards, RLHF training of AI models with Scale AI, and Visibility Lab — a governed multi-agent auditor for SEO, GEO, ADO and SCO.",
   bio: [
     "I am a data analyst and AI engineer based in Pune, India. I studied Computer Science & Engineering at Shri Shankaracharya Institute of Professional Management and Technology in Raipur (2022–2026, CGPA 8.1).",
     "My work sits where data engineering meets AI. As a Data Engineering Intern at Techcredo Services I built ETL pipelines from Oracle and Azure into Snowflake, automated data-quality checks and Power BI dashboards for quick-commerce analytics. With Scale AI I worked on RLHF — writing hard programming prompts that exposed model failures, then correcting the answers to train better models.",
@@ -22,7 +22,7 @@ export const profile: Profile = {
     { group: "Machine learning & AI", items: ["Machine learning", "scikit-learn", "pandas", "Matplotlib", "Generative AI", "Agentic AI"] },
     { group: "Data platforms", items: ["Snowflake", "Azure", "AWS", "Oracle", "Power BI"] },
     { group: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ", "Claude"] },
-    { group: "Search optimisation", items: ["SEO", "GEO", "AEO", "SXO", "Structured data"] },
+    { group: "Search optimisation", items: ["SEO", "GEO", "ADO", "SCO", "Structured data"] },
   ],
   knowsAbout: [
     "Data engineering",

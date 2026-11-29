@@ -14,9 +14,9 @@ const STEPS: { id: StepId; label: string }[] = [
   { id: "pre_run", label: "Pre-run governance checks" },
   { id: "fetch", label: "Fetch page (SSRF-safe, robots-aware)" },
   { id: "extract", label: "Extract measurable page facts" },
-  { id: "checks", label: "Run 37 deterministic checks" },
+  { id: "checks", label: "Run 41 deterministic checks" },
   { id: "orchestrator", label: "Orchestrator agent plans the audit" },
-  { id: "specialists", label: "SEO · GEO · AEO (ADO) · SXO (SCO) agents (parallel)" },
+  { id: "specialists", label: "SEO · GEO · ADO · SCO agents (parallel)" },
   { id: "review", label: "Content optimiser + critic agents" },
   { id: "output", label: "Output governance checks" },
   { id: "report", label: "Final report" },
@@ -26,13 +26,13 @@ const AGENTS = [
   { id: "orchestrator", label: "Orchestrator" },
   { id: "seo", label: "SEO" },
   { id: "geo", label: "GEO" },
-  { id: "aeo", label: "AEO (ADO)" },
-  { id: "sxo", label: "SXO (SCO)" },
+  { id: "ado", label: "ADO" },
+  { id: "sco", label: "SCO" },
   { id: "optimiser", label: "Optimiser" },
   { id: "critic", label: "Critic" },
 ] as const;
 
-const PILLARS: Pillar[] = ["SEO", "GEO", "AEO", "SXO"];
+const PILLARS: Pillar[] = ["SEO", "GEO", "ADO", "SCO"];
 
 function initialSteps(): Record<StepId, StepState> {
   return Object.fromEntries(STEPS.map((s) => [s.id, { status: "pending" }])) as Record<StepId, StepState>;

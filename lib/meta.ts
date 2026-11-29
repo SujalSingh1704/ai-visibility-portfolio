@@ -21,7 +21,8 @@ export function pageMeta(opts: {
   return {
     title: { absolute: fullTitle },
     description: opts.description,
-    alternates: { canonical: opts.path },
+    // ADO: every page advertises the machine-readable feed, not only the home page.
+    alternates: { canonical: opts.path, types: { "application/rss+xml": "/feed.xml" } },
     openGraph: {
       title: fullTitle,
       description: opts.description,

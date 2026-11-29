@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     default: `${profile.name} — ${profile.jobTitle} Portfolio`,
     template: `%s | ${profile.name}`,
   },
-  description: `${profile.name}: ${profile.headline}. Projects, insights on SEO, GEO, AEO and SXO, and Visibility Lab — a governed multi-agent AI auditor.`.slice(0, 160),
+  description: `${profile.name}: ${profile.headline}. Projects, insights on SEO, GEO, ADO and SCO, and Visibility Lab — a governed multi-agent AI auditor.`.slice(0, 160),
   applicationName: `${profile.name} — Portfolio`,
   authors: [{ name: profile.name, url: siteUrl() }],
   creator: profile.name,

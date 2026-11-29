@@ -16,9 +16,9 @@ const PIPELINE: { label: string; kind: "gov" | "tool" | "agent"; note: string }[
   { label: "Pre-run gate", kind: "gov", note: "URL scheme, SSRF guard, consent, blocklist, rate limit, robots.txt, budget" },
   { label: "Fetcher", kind: "tool", note: "SSRF-safe GET, redirect re-checks, size and time caps" },
   { label: "Extractor", kind: "tool", note: "HTML → typed PageFacts (60+ fields)" },
-  { label: "37 checks", kind: "tool", note: "Deterministic base score per pillar" },
+  { label: "41 checks", kind: "tool", note: "Deterministic base score per pillar" },
   { label: "Orchestrator", kind: "agent", note: "Page type, intent, target queries, focus per pillar" },
-  { label: "SEO · GEO · AEO (ADO) · SXO (SCO)", kind: "agent", note: "Four specialists in parallel" },
+  { label: "SEO · GEO · ADO · SCO", kind: "agent", note: "Four specialists in parallel" },
   { label: "Optimiser ∥ Critic", kind: "agent", note: "Fixes drafted while findings are verified" },
   { label: "Output gate", kind: "gov", note: "Evidence, spam policy, guarantees, PII, score bounds, JSON-LD" },
   { label: "Report + audit log", kind: "tool", note: "Scores, findings, fixes, trace; logged with rulebook hash" },
@@ -34,8 +34,8 @@ const ROSTER = [
   ["Orchestrator", "LLM", "Page summary", "AuditPlan: page type, intent, target queries, focus per pillar"],
   ["SEO agent", "LLM", "PageFacts + plan + SEO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
   ["GEO agent", "LLM", "PageFacts + plan + GEO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
-  ["AEO agent (ADO)", "LLM", "PageFacts + plan + AEO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
-  ["SXO agent (SCO)", "LLM", "PageFacts + plan + SXO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
+  ["ADO agent", "LLM", "PageFacts + plan + ADO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
+  ["SCO agent", "LLM", "PageFacts + plan + SCO checks", "Score 0–100, summary, ≤ 6 evidence-backed findings"],
   ["Content optimiser", "LLM", "Top issues + PageFacts", "Title, meta description, answer block, 3 FAQs, JSON-LD"],
   ["Critic", "LLM", "All findings + PageFacts", "Keep/drop with reasons, priorities (cannot drop measured checks)"],
   ["Governance engine", "Code", "Rulebook + stage context", "Verdict: passed, blocking and warning rules"],
@@ -52,9 +52,9 @@ export default function ArchitecturePage() {
           network, and an <strong>agent layer</strong> of seven AI agents (open-weight gpt-oss models served by Groq) with typed inputs and outputs.
         </p>
         <p>
-          The four pillars map to the assignment brief as follows: SEO and GEO as named, <strong>ADO</strong> through the
-          AEO agent (Answer Engine Optimisation) and <strong>SCO</strong> through the SXO agent (Search Experience
-          Optimisation).
+          The four specialists cover <strong>SEO</strong> (Search Engine Optimization), <strong>GEO</strong>
+          (Generative Engine Optimization), <strong>ADO</strong> (Agent Discovery Optimization) and{" "}
+          <strong>SCO</strong> (Semantic Content Optimization).
         </p>
       </PageIntro>
 
@@ -124,7 +124,7 @@ export default function ArchitecturePage() {
             and the output gate remove anything unsupported.
           </li>
           <li>
-            <strong>Bounded AI influence.</strong> Scores start from 37 deterministic checks; AI opinion can move a
+            <strong>Bounded AI influence.</strong> Scores start from 41 deterministic checks; AI opinion can move a
             pillar by at most 15 points, so results stay reproducible.
           </li>
           <li>

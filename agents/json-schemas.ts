@@ -28,8 +28,8 @@ export const ORCHESTRATOR_JSON: NamedSchema = {
     pageType: enumOf(["portfolio", "blog_article", "product", "landing", "documentation", "news", "homepage", "other"]),
     primaryIntent: str,
     targetQueries: arr(str),
-    priorityPillars: arr(enumOf(["SEO", "GEO", "AEO", "SXO"])),
-    focus: obj({ SEO: str, GEO: str, AEO: str, SXO: str }),
+    priorityPillars: arr(enumOf(["SEO", "GEO", "ADO", "SCO"])),
+    focus: obj({ SEO: str, GEO: str, ADO: str, SCO: str }),
   }),
 };
 

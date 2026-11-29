@@ -18,7 +18,7 @@ function ctx(findings: Partial<Finding>[], over: Partial<OutputCheckContext> = {
       source: "agent",
       ...f,
     })) as Finding[],
-    scores: { SEO: score(50, 60), GEO: score(50, 50), AEO: score(50, 40), SXO: score(50, 55) },
+    scores: { SEO: score(50, 60), GEO: score(50, 50), ADO: score(50, 40), SCO: score(50, 55) },
     suggestions: null,
     summaries: [],
     disclaimer: "AI output can be wrong; review before acting.",
@@ -55,7 +55,7 @@ describe("output rules", () => {
   });
 
   it("OUT-05 enforces bounded score adjustment", async () => {
-    const out = await outputChecks.score_adjust_bounds(ctx([], { scores: { SEO: score(40, 100), GEO: score(50, 50), AEO: score(50, 50), SXO: score(50, 50) } }), { max_delta: 15 });
+    const out = await outputChecks.score_adjust_bounds(ctx([], { scores: { SEO: score(40, 100), GEO: score(50, 50), ADO: score(50, 50), SCO: score(50, 50) } }), { max_delta: 15 });
     expect(out.passed).toBe(false);
     expect(out.offending).toEqual(["SEO"]);
   });

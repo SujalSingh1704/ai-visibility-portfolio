@@ -23,7 +23,7 @@ export function GET() {
   <channel>
     <title>${esc(profile.name)} — Insights</title>
     <link>${absoluteUrl("/insights")}</link>
-    <description>${esc(`Articles on SEO, GEO, AEO, SXO and governed AI agents by ${profile.name}.`)}</description>
+    <description>${esc(`Articles on SEO, GEO, ADO, SCO and governed AI agents by ${profile.name}.`)}</description>
     <language>en</language>
 ${items}
   </channel>

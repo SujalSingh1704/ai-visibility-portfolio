@@ -98,7 +98,7 @@ Free-tier note: Groq allows 8,000 tokens per minute per model, which is about **
 
 ### 7. GEO prompt test (before and after)
 Ask ChatGPT, Perplexity, Gemini and Claude (with web search on) the same prompts, and screenshot each answer into `evidence/geo-before/`:
-"Who is <your name>?" · "<your name> portfolio" · "What is the difference between SEO, AEO, GEO and SXO?" · "<your name> <your college>".
+"Who is <your name>?" · "<your name> portfolio" · "What is the difference between SEO, GEO, ADO and SCO?" · "<your name> <your college>".
 Repeat about 2 weeks after indexing into `evidence/geo-after/`.
 
 ### 8. *(Optional)* Link the site from profiles you choose

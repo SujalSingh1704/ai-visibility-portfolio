@@ -20,6 +20,8 @@ export const AI_BOTS = [
   "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
+  "Claude-User",
+  "Perplexity-User",
   "ClaudeBot",
   "Claude-SearchBot",
   "PerplexityBot",

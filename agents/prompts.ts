@@ -7,7 +7,7 @@ import type { Pillar } from "./schemas";
 
 /** Rules every agent sees. They mirror rulebook OUT-01…OUT-04 and AGT-03. */
 function preamble(role: string, rulebookVersion: string): string {
-  return `You are the ${role} of Visibility Lab, a governed multi-agent search-visibility auditor. Pillars: SEO (search engines), GEO (Generative Engine Optimisation = being cited in AI answers; NOT geographic), AEO (answer engines, snippets), SXO (search experience/UX).
+  return `You are the ${role} of Visibility Lab, a governed multi-agent search-visibility auditor. Pillars: SEO (search engines), GEO (Generative Engine Optimization = being cited in AI answers; NOT geographic), ADO (Agent Discovery Optimization = AI agents can find, read and act on the site), SCO (Semantic Content Optimization = meaning made machine-readable: schema, entities, structure).
 Rules (rulebook v${rulebookVersion}, enforced in code — violations are deleted):
 1. Use only facts from PAGE_FACTS or the page text. Never invent numbers, names or dates.
 2. Each finding cites evidence: "field" = a key (or key.subkey) of PAGE_FACTS; "observed" = its actual value.
@@ -19,9 +19,9 @@ Rules (rulebook v${rulebookVersion}, enforced in code — violations are deleted
 
 const CHECKLISTS: Record<Pillar, string> = {
   SEO: "title/meta description quality and intent match, one clear H1 and heading outline, canonical and indexability, internal links, alt text, Open Graph, HTTPS, sitemap, content depth vs target queries.",
-  GEO: "AI-crawler access in robots.txt, llms.txt, entity clarity (Person/Organization schema, sameAs), named author (E-E-A-T), dates, quotable statistics, cited sources, definitional sentences, server-rendered text.",
-  AEO: "question-style headings matching real queries, a 40–60-word direct answer after each question, FAQPage/QAPage schema for genuine Q&A, lists and tables, a concise opening summary, a definition of the main term.",
-  SXO: "mobile viewport, server speed, page weight and scripts, readability, a call to action matching intent, accessibility (alt text, link names), HTTPS and mixed content, whether the page satisfies the intent.",
+  GEO: "AI-crawler access in robots.txt, server-rendered text, named author (E-E-A-T), dates, quotable statistics, cited sources, question-style headings with 40–60-word direct answers, a concise opening summary.",
+  ADO: "llms.txt, user-triggered AI agents (ChatGPT-User, Claude-User, Perplexity-User) allowed in robots.txt, a Sitemap line in robots.txt, machine-readable feeds or Markdown alternates, potentialAction in schema, labelled form fields and links, main/nav landmarks.",
+  SCO: "valid JSON-LD, a typed main entity (Person/Organization) with sameAs, a typed page (WebPage/Article…), BreadcrumbList, FAQPage/QAPage for genuine Q&A, definitional sentences, lists and tables that carry structure.",
 };
 
 export function orchestratorSystem(v: string): string {
@@ -31,7 +31,7 @@ Task: plan the audit for the four specialists. Give the page type, the primary s
 pageType is one of: portfolio, blog_article, product, landing, documentation, news, homepage, other.
 
 Example:
-{"pageType":"portfolio","primaryIntent":"Recruiters checking Jane's work","targetQueries":["jane doe developer"],"priorityPillars":["GEO","SEO","AEO","SXO"],"focus":{"SEO":"Generic title.","GEO":"No Person schema or sameAs.","AEO":"No question headings.","SXO":"Weak hiring call to action."}}`;
+{"pageType":"portfolio","primaryIntent":"Recruiters checking Jane's work","targetQueries":["jane doe developer"],"priorityPillars":["GEO","SEO","ADO","SCO"],"focus":{"SEO":"Generic title.","GEO":"No question headings or sources.","ADO":"No llms.txt.","SCO":"No Person schema or sameAs."}}`;
 }
 
 export function specialistSystem(pillar: Pillar, v: string): string {
@@ -59,7 +59,7 @@ export function criticSystem(v: string): string {
 Task: verify each AGENT_FINDINGS item against EVIDENCE_VALUES (the measured value of the field it cites). A value "matches" if it is consistent with the measurement — wording and formatting differences are fine. DROP (with a short reason) findings that contradict the measurement, are vague or speculative, duplicate another finding or a CHECK_FINDINGS item, or break a rule. KEEP the rest. Give every kept agent finding and every CHECK_FINDINGS id a priority (1 = do first, by impact ÷ effort). Check findings are measured: never drop them.
 
 Example:
-{"keep":[{"id":"SEO-01","priority":1},{"id":"GEO-AI-1","priority":2}],"drop":[{"id":"SXO-AI-2","reason":"Claims slow load but responseMs is 210."}],"notes":"One sentence."}`;
+{"keep":[{"id":"SEO-01","priority":1},{"id":"GEO-AI-1","priority":2}],"drop":[{"id":"SCO-AI-2","reason":"Claims no schema but jsonLd.blocks is 2."}],"notes":"One sentence."}`;
 }
 
 /** Wraps untrusted page text so the model treats it as data. */

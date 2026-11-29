@@ -26,7 +26,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 76, fontWeight: 700 }}>{profile.name}</div>
           <div style={{ fontSize: 36, color: "#a7a49c", marginTop: 16 }}>{profile.headline}</div>
         </div>
-        <div style={{ fontSize: 28, color: "#a7a49c" }}>SEO · GEO · AEO · SXO · Governed multi-agent AI</div>
+        <div style={{ fontSize: 28, color: "#a7a49c" }}>SEO · GEO · ADO · SCO · Governed multi-agent AI</div>
       </div>
     ),
     size,

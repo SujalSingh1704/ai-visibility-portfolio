@@ -30,7 +30,7 @@ function facts(html: string) {
 }
 
 describe("extractor + deterministic checks", () => {
-  it("extracts metadata, structure, schema and AEO signals", () => {
+  it("extracts metadata, structure, schema and answer-first signals", () => {
     const f = facts(GOOD_HTML);
     expect(f.title).toContain("Jane Doe");
     expect(f.h1).toEqual(["Jane Doe"]);
@@ -52,10 +52,10 @@ describe("extractor + deterministic checks", () => {
   it("scores a well-built page far above a poor one", () => {
     const good = runHeuristics(facts(GOOD_HTML));
     const poor = runHeuristics(facts(POOR_HTML));
-    for (const p of ["SEO", "GEO", "AEO"] as const) {
+    for (const p of ["SEO", "GEO", "SCO"] as const) {
       expect(good.scores[p].score).toBeGreaterThan(poor.scores[p].score);
     }
-    expect(poor.findings.map((x) => x.id)).toEqual(expect.arrayContaining(["SEO-01", "SEO-03", "SEO-08", "SXO-01"]));
+    expect(poor.findings.map((x) => x.id)).toEqual(expect.arrayContaining(["SEO-01", "SEO-03", "SEO-08", "SEO-14"]));
   });
 
   it("skips short labels when finding the opening summary, and scores readability on prose only", () => {
@@ -78,5 +78,23 @@ describe("extractor + deterministic checks", () => {
       const root = finding.evidence.field.split(".")[0];
       expect(Object.keys(f)).toContain(root);
     }
+  });
+  it("extracts agent-discovery signals (ADO)", () => {
+    const html = `<!doctype html><html lang="en"><head><title>Agent test page for discovery checks</title>
+      <link rel="alternate" type="application/rss+xml" href="/feed.xml">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"x","potentialAction":{"@type":"SearchAction","target":"https://jane.example.org/?q={q}","query-input":"required name=q"}}</script>
+      </head><body><nav><a href="/">Home</a></nav><main>
+      <form><label for="q">Search</label><input id="q" name="q"><input name="email" placeholder="Email"><input type="hidden" name="t"><button>Go</button></form>
+      </main></body></html>`;
+    const f = facts(html);
+    expect(f.alternates).toEqual(["application/rss+xml"]);
+    expect(f.jsonLd.hasPotentialAction).toBe(true);
+    expect(f.forms).toEqual({ inputs: 2, unlabeled: 1 });
+    expect(f.landmarks).toEqual({ main: true, nav: true });
+    const ids = runHeuristics(f).findings.map((x) => x.id);
+    expect(ids).toContain("ADO-06");
+    expect(ids).not.toContain("ADO-04");
+    expect(ids).not.toContain("ADO-05");
+    expect(ids).not.toContain("ADO-08");
   });
 });

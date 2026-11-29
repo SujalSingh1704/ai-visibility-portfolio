@@ -6,7 +6,7 @@ import { breadcrumbLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Insights on SEO, GEO, AEO and SXO",
+  title: "Insights on SEO, GEO, ADO and SCO",
   description:
     "Short, sourced articles on search engine, generative engine, answer engine and search experience optimisation, and on governed AI agents.",
   path: "/insights",

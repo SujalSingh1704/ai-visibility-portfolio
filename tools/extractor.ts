@@ -47,6 +47,7 @@ export interface PageFacts {
     hasAuthor: boolean;
     hasDateModified: boolean;
     hasFaq: boolean;
+    hasPotentialAction: boolean;
   };
   author: string | null;
   datePublished: string | null;
@@ -59,6 +60,12 @@ export interface PageFacts {
   llmsTxt: { found: boolean; bytes: number };
   sitemap: { found: boolean; url: string | null };
   /** PII-redacted visible text (first ~1,200 words), passed to agents as untrusted data. */
+  /** Machine-readable alternates declared with <link rel="alternate"> (RSS, Atom, JSON, Markdown). */
+  alternates: string[];
+  /** Form controls, and how many lack an accessible name (label, aria-label, aria-labelledby or title). */
+  forms: { inputs: number; unlabeled: number };
+  /** Page landmarks that help browser agents find the main content and navigation. */
+  landmarks: { main: boolean; nav: boolean };
   textSample: string;
 }
 
@@ -102,7 +109,11 @@ function fleschReadingEase(text: string): number {
   return Math.round(Math.max(0, Math.min(100, score)));
 }
 
-function collectTypes(node: unknown, out: Set<string>, flags: { sameAs: boolean; author: boolean; dateModified: boolean }) {
+function collectTypes(
+  node: unknown,
+  out: Set<string>,
+  flags: { sameAs: boolean; author: boolean; dateModified: boolean; potentialAction: boolean },
+) {
   if (Array.isArray(node)) {
     node.forEach((n) => collectTypes(n, out, flags));
     return;
@@ -115,6 +126,7 @@ function collectTypes(node: unknown, out: Set<string>, flags: { sameAs: boolean;
   if ("sameAs" in obj) flags.sameAs = true;
   if ("author" in obj) flags.author = true;
   if ("dateModified" in obj) flags.dateModified = true;
+  if ("potentialAction" in obj) flags.potentialAction = true;
   for (const [k, v] of Object.entries(obj)) {
     if (k !== "@context" && v && typeof v === "object") collectTypes(v, out, flags);
   }
@@ -138,7 +150,7 @@ export function extractFacts(input: {
 
   // ── JSON-LD (read before scripts are stripped) ───────────────────────────
   const types = new Set<string>();
-  const flags = { sameAs: false, author: false, dateModified: false };
+  const flags = { sameAs: false, author: false, dateModified: false, potentialAction: false };
   let ldBlocks = 0;
   let ldErrors = 0;
   let ldAuthor: string | null = null;
@@ -160,6 +172,28 @@ export function extractFacts(input: {
       ldErrors++;
     }
   });
+
+  const alternates = $('link[rel~="alternate"][type]')
+    .toArray()
+    .map((el) => ($(el).attr("type") ?? "").toLowerCase())
+    .filter((t) => /rss|atom|json|markdown|text\/plain/.test(t));
+
+  const controls = $("input, select, textarea").filter((_, el) => {
+    const type = ($(el).attr("type") ?? "").toLowerCase();
+    return !["hidden", "submit", "button", "reset", "image"].includes(type);
+  });
+  const unlabeled = controls.filter((_, el) => {
+    const $el = $(el);
+    const id = $el.attr("id");
+    if ($el.attr("aria-label")?.trim() || $el.attr("aria-labelledby") || $el.attr("title")?.trim()) return false;
+    if ($el.closest("label").length) return false;
+    if (id && $(`label[for="${id.replace(/"/g, '\\"')}"]`).length) return false;
+    return true;
+  }).length;
+  const landmarks = {
+    main: $('main, [role="main"]').length > 0,
+    nav: $('nav, [role="navigation"]').length > 0,
+  };
 
   const scripts = $("script[src]").length;
   const stylesheets = $('link[rel="stylesheet"]').length;
@@ -310,6 +344,7 @@ export function extractFacts(input: {
       hasAuthor: flags.author,
       hasDateModified: flags.dateModified,
       hasFaq: types.has("FAQPage") || types.has("QAPage"),
+      hasPotentialAction: flags.potentialAction,
     },
     author,
     datePublished,
@@ -321,6 +356,9 @@ export function extractFacts(input: {
     robotsTxt: { status: input.robots.status, aiBots: input.robots.aiBots, sitemaps: input.robots.sitemaps.slice(0, 5) },
     llmsTxt: input.llmsTxt,
     sitemap: input.sitemap,
+    alternates: [...new Set(alternates)],
+    forms: { inputs: controls.length, unlabeled },
+    landmarks,
     textSample: redactPII(ws.slice(0, 1200).join(" ")),
   };
 }
