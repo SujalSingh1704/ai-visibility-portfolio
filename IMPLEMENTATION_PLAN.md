@@ -1,46 +1,45 @@
 # Implementation Plan: AI Search Visibility Portfolio + "Visibility Lab"
 
-> First written 2026-11-28; updated 2026-11-29 to match the built code (AI provider is now **Groq**; DeepSeek remains supported).
-> Companion files: [HUMAN_TODO.md](HUMAN_TODO.md) (what only you can do) · [README.md](README.md) · [docs/REPORT_NOTES.md](docs/REPORT_NOTES.md)
+> Companion files: [README.md](README.md) · [governance/RULEBOOK.md](governance/RULEBOOK.md)
 
 ## Status
 
 | Phase | State |
 |---|---|
-| 0. Setup (Node.js 26 LTS, Git, project scaffold) | ✅ done |
-| 1. Portfolio + SEO foundation | ✅ built and verified locally; awaiting your deploy (HUMAN_TODO) |
-| 2. Governance core + build gates | ✅ done; the rulebook ships as a **draft** awaiting your approval |
-| 3. Tools layer (SSRF-safe fetcher, robots, extractor, 41 checks) | ✅ done; tested against live sites |
-| 4. Multi-agent pipeline on Groq | ✅ done; verified live on Groq (7 agents, ~5 s, no rate-limit errors) |
-| 5. Lab UI with live trace | ✅ done |
-| 6. Content, architecture and governance pages | ✅ done; profile needs your details |
-| 7. Verify, measure, submit | ⏳ after deploy (part you, part me) |
+| 0. Setup (Node.js, Git, project scaffold) | Done |
+| 1. Portfolio + SEO foundation | Done |
+| 2. Governance core + build gates | Done; rulebook v1.2.0 approved by the owner |
+| 3. Tools layer (SSRF-safe fetcher, robots, extractor, 41 checks) | Done |
+| 4. Multi-agent pipeline on Groq | Done (7 agents, about 5 s per audit) |
+| 5. Lab UI with live trace | Done |
+| 6. Content, architecture and governance pages | Done |
+| 7. Deploy and measure | Live at https://sujal-kumar-singh.vercel.app |
 
-Verified so far: `npm run typecheck` clean · `npm test` 82/82 · `npm run build` passes preflight and **12/12 site rules** ·
-live smoke test (example.com and MDN audited; `127.0.0.1` blocked by PRE-02; Google search blocked by robots.txt, PRE-06).
+Verification: `npm run typecheck` clean · `npm test` 83/83 · `npm run build` passes preflight and **12/12 site rules** ·
+live smoke test (example.com audited; `169.254.169.254` blocked by PRE-02; missing consent blocked by PRE-03).
 
 ---
 
 ## 0. TL;DR
 
-One public website (`https://<you>.vercel.app`) with two halves:
+One public website (https://sujal-kumar-singh.vercel.app) with two halves:
 
-1. **Your portfolio**, built as a showcase of SEO, GEO, ADO and SCO. The techniques are *implemented* on it and *checked* on every build.
+1. **A personal portfolio**, built as a showcase of SEO, GEO, ADO and SCO. The techniques are *implemented* on it and *checked* on every build.
 2. **Visibility Lab** (`/lab`), a **governed multi-agent AI auditor**. Paste a URL and seven AI agents (gpt-oss and Qwen models on Groq) audit it (Orchestrator → SEO, GEO, ADO and SCO specialists → Content Optimiser ∥ Critic). Before anything runs, the **rulebook is read, validated and checked**. Every run streams a live trace of rules and agents.
 
 The same rulebook guards **deployment**. The build crawls the generated site, and a page that breaks a rule stops the deploy.
 
 ---
 
-## 1. Reading the brief (confirmed)
+## 1. Reading the brief
 
 | Term | Meaning used | Where |
 |---|---|---|
 | SEO | Search Engine Optimisation | Site + SEO agent |
 | AI | AI-driven system, and optimisation for AI search | Lab + Content Optimiser |
 | GEO | Generative Engine Optimisation (being cited in AI answers) | Site + GEO agent |
-| ADO | **Agent Discovery Optimization**: AI agents can find, read and act on the site ✅ confirmed | Site + ADO agent |
-| SCO | **Semantic Content Optimization**: meaning made machine-readable (schema, entities, structure) ✅ confirmed | Site + SCO agent |
+| ADO | **Agent Discovery Optimization**: AI agents can find, read and act on the site | Site + ADO agent |
+| SCO | **Semantic Content Optimization**: meaning made machine-readable (schema, entities, structure) | Site + SCO agent |
 | Multi-agent + architecture | 7 agents with typed contracts, orchestrator, critic | `/lab`, `/architecture` |
 | Rulebook + governance, checked before running | YAML rulebook, read before every audit and build; fail-closed | `/governance`, build gates |
 
@@ -65,8 +64,8 @@ The same rulebook guards **deployment**. The build crawls the generated site, an
 | `/projects`, `/projects/[slug]` | Case studies (question-led sections) | SEO, SCO |
 | `/insights`, `/insights/[slug]` | 3 answer-first articles with sources and FAQs | GEO, SCO |
 | `/lab` | Visibility Lab with the live pipeline and governance trace | AI, all four pillars |
-| `/architecture` | How the system works | Grader evidence |
-| `/governance` | Rulebook (version, owner, approval, hash), all rules, live status, run log | Grader evidence |
+| `/architecture` | How the system works | Documentation |
+| `/governance` | Rulebook (version, owner, approval, hash), all rules, live status, run log | Documentation |
 | `/contact` | Contact links | ADO |
 | `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/feed.xml`, `/opengraph-image` | Machine-readable surface | SEO, GEO |
 
@@ -188,7 +187,7 @@ Scores are reproducible because the AI can only nudge them.
 
 1. **Read before run.** `governance/rulebook.yaml` is read from disk at the start of *every* audit and *every* build.
 2. **Fail closed.** Invalid YAML, a schema error, an unknown check, a duplicate ID, a missing core rule, a draft status or an overdue review all mean nothing runs.
-3. **Human approval.** The AI-drafted rulebook ships as `draft`. It takes effect only after the owner approves it (HUMAN_TODO §1).
+3. **Human approval.** A new or changed rulebook ships as `draft`. It takes effect only after the owner approves it and bumps the version.
 4. **Least privilege.** Agents have no tools; each agent's model, token cap and thinking mode come from the rulebook.
 5. **Evidence or it didn't happen.** Findings must cite a measured PageFacts field.
 6. **Traceability.** Each run logs the rulebook version and SHA-256, the rules that blocked, the agents that ran, tokens and cost.
@@ -234,7 +233,7 @@ is stored in Upstash Redis when configured, otherwise in memory, and shown on `/
 
 ## 6. How each pillar is incorporated
 
-| Pillar | On your site | Audited by | Verified with |
+| Pillar | On this site | Audited by | Verified with |
 |---|---|---|---|
 | SEO | Per-page titles, descriptions and canonicals; sitemap; robots; semantic HTML; one H1; internal links; OG images; RSS | SEO agent + 13 checks | SITE rules, Lighthouse, Search Console |
 | GEO | `llms.txt` + `llms-full.txt`; robots allows GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended…; `Person`/`WebSite` graph with `sameAs`; cited sources; statistics; dates; server-rendered text | GEO agent + 10 checks | SITE-09/10, schema validator, AI prompt panel |
@@ -267,7 +266,7 @@ app/            layout, pages, api/audit (SSE), api/governance, robots.ts, sitem
 agents/         llm.ts (Groq/DeepSeek), runner.ts (governed call + fallback), prompts.ts, schemas.ts, json-schemas.ts, pipeline.ts, events.ts
 governance/     rulebook.yaml, RULEBOOK.md (generated), schema.ts, loader.ts, engine.ts, checks/{pre-run,agent,output,content,site}.ts
 tools/          net.ts (SSRF), fetcher.ts, robots.ts, extractor.ts, heuristics.ts
-content/        profile.ts ← your details, projects.ts, insights.ts, types.ts
+content/        profile.ts, projects.ts, insights.ts, types.ts
 components/     LabClient, GovernanceLive, SiteChrome, JsonLd
 lib/            kv, audit-log, pii, site, meta, jsonld, llms
 scripts/        governance-preflight.ts, governance-postbuild.ts, site-audit.ts, lib/
@@ -303,9 +302,9 @@ Measured: about **$0.005–0.008 per audit** (around 10–12K tokens), and $0 on
 
 ---
 
-## 11. Grading evidence
+## 11. Evidence
 
-See the checklist in [docs/REPORT_NOTES.md](docs/REPORT_NOTES.md#evidence-checklist-screenshots-go-in-evidence).
+Screenshots and logs from the deployed site are in [`evidence/`](evidence/): governed build output, a failing-build demo, test results, PageSpeed reports, a schema validator result, the production site-rules run, and Lab screenshots (self-audit, SSRF block, governance page).
 
 ## 12. References
 

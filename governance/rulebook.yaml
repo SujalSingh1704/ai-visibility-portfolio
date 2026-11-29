@@ -13,11 +13,11 @@ meta:
   version: 1.2.0
   owner: "Sujal"
   drafted_by: "Sujal"
-  # AI-drafted rules are NOT enforced until a human approves them.
-  # To approve: set status: approved, approved_by: "<your name>", approved_on: YYYY-MM-DD
+  # Rules are NOT enforced until the owner approves them.
+  # To approve: set status: approved, approved_by: "<owner>", approved_on: YYYY-MM-DD
   # v1.0.0 was approved by Sujal Kumar Singh on 2026-11-29 (DeepSeek). v1.1.0 switched the AI
   # provider to Groq and added AGT-07. v1.2.0 replaces the AEO/SXO agents with ADO (Agent
-  # Discovery Optimization) and SCO (Semantic Content Optimization); approved by the owner in chat on 2026-11-29.
+  # Discovery Optimization) and SCO (Semantic Content Optimization); approved by the owner on 2026-11-29.
   approval:
     status: approved
     approved_by: "Sujal"

@@ -1,8 +1,8 @@
 import type { Project } from "./types";
 
 /**
- * Add your own projects below (copy the object shape). `summary` must be 70–160
- * characters — the build checks it (rule CONTENT-04).
+ * Projects shown on /projects. `summary` must be 70–160 characters — the build
+ * checks it (rule CONTENT-04).
  */
 export const projects: Project[] = [
   {

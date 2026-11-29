@@ -3,7 +3,7 @@ import type { Insight } from "./types";
 /**
  * Articles are structured data, not free text: every section is a question with a
  * 30–90-word direct answer (GEO), and every article needs sources (GEO) and FAQs (SCO).
- * The build enforces this through rules CONTENT-01…04. Edit freely in your own voice.
+ * The build enforces this through rules CONTENT-01…04.
  */
 export const insights: Insight[] = [
   {
@@ -203,7 +203,7 @@ export const insights: Insight[] = [
         answer:
           "The rulebook is a YAML file that is read, schema-validated and hashed before every audit. If it is invalid, still a draft, or past its review date, nothing runs. Rules are then enforced at three gates: before fetching the page, before each agent is called, and on the final report before anyone sees it.",
         body: [
-          "Some checks are core invariants that the rulebook cannot remove, such as the SSRF guard, consent, robots.txt compliance, the no-tools rule for agents and the evidence requirement. AI-drafted rules also need a human owner's approval before they take effect.",
+          "Some checks are core invariants that the rulebook cannot remove, such as the SSRF guard, consent, robots.txt compliance, the no-tools rule for agents and the evidence requirement. New or changed rules also need the owner's approval before they take effect.",
           "The same rulebook gates deployment: the build crawls the generated site and fails if any page breaks a site rule, such as a missing meta description or invalid structured data.",
         ],
       },

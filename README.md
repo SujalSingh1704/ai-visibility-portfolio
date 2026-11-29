@@ -7,9 +7,7 @@ audit it, but only after a machine-readable **rulebook** has been read, validate
 **Live site:** https://sujal-kumar-singh.vercel.app · **Lab:** https://sujal-kumar-singh.vercel.app/lab · **Governance:** https://sujal-kumar-singh.vercel.app/governance
 
 - Plan and design rationale: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
-- What only you can do: [HUMAN_TODO.md](HUMAN_TODO.md)
 - Rulebook: [governance/rulebook.yaml](governance/rulebook.yaml), with a readable copy in [governance/RULEBOOK.md](governance/RULEBOOK.md) (generated)
-- Report and viva notes: [docs/REPORT_NOTES.md](docs/REPORT_NOTES.md)
 
 ## Quick start
 
@@ -24,7 +22,7 @@ npm run dev
 ```
 
 Open http://localhost:3000. Without `GROQ_API_KEY` the Lab runs in deterministic mode. Audits are refused
-until the rulebook is approved by its owner (see HUMAN_TODO.md).
+until the rulebook is approved by its owner (`meta.approval` in `governance/rulebook.yaml`).
 
 ## Scripts
 

@@ -6,7 +6,7 @@
 - **Drafted by:** Sujal
 - **Approval:** approved by Sujal on 2026-11-29
 - **Review every:** 90 days (next due 2027-02-27)
-- **SHA-256:** `5f57a59cf2c61a35a8ac2e56ab4f0cba344a77cc8374ba087cdaedf398800f4f`
+- **SHA-256:** `62f17f43beeb4ffc626fa74c5d7e58c19f3f9189b91ca1bd8e496a689d90f378`
 
 **Core** rules are invariants enforced in code: the rulebook cannot remove them or downgrade them from `block`.
 
