@@ -30,29 +30,29 @@ export function GovernanceLive() {
   return (
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-line bg-card p-4 text-sm">
+        <div className="rounded-2xl bg-soft p-4 text-sm">
           <p className="text-muted">Audits right now</p>
-          <p className={`mt-1 font-semibold ${rb.ok && rb.status.runnable ? "text-ok" : "text-bad"}`}>
+          <p className={`mt-1 font-medium ${rb.ok && rb.status.runnable ? "text-ok" : "text-bad"}`}>
             {rb.ok ? (rb.status.runnable ? "Allowed — rulebook approved" : "Refused — rulebook not runnable") : "Refused — rulebook invalid"}
           </p>
           {rb.ok && !rb.status.runnable ? <p className="mt-1 text-xs text-muted">{rb.status.reasons.join(" ")}</p> : null}
         </div>
-        <div className="rounded-xl border border-line bg-card p-4 text-sm">
+        <div className="rounded-2xl bg-soft p-4 text-sm">
           <p className="text-muted">AI provider</p>
-          <p className="mt-1 font-semibold">
+          <p className="mt-1 font-medium">
             {data.ai.provider} · {data.ai.configured ? "key configured" : "no key — deterministic mode"}
           </p>
         </div>
-        <div className="rounded-xl border border-line bg-card p-4 text-sm">
+        <div className="rounded-2xl bg-soft p-4 text-sm">
           <p className="text-muted">Audit log store</p>
-          <p className="mt-1 font-semibold">{data.store === "upstash" ? "Upstash Redis (persistent)" : "In-memory (resets on deploy)"}</p>
+          <p className="mt-1 font-medium">{data.store === "upstash" ? "Upstash Redis (persistent)" : "In-memory (resets on deploy)"}</p>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-line">
+      <div className="overflow-x-auto rounded-2xl bg-soft px-2">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Recent audit runs</caption>
-          <thead className="bg-soft text-xs uppercase tracking-wider text-muted">
+          <thead className="text-xs text-muted">
             <tr>
               <th className="px-3 py-2">When (UTC)</th>
               <th className="px-3 py-2">Host</th>

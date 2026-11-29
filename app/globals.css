@@ -1,39 +1,33 @@
 @import "tailwindcss";
 
+/*
+ * Light, quiet palette: near-white page, borderless soft panels, black type with a grey
+ * second voice, and one warm accent reserved for the orb and small highlights.
+ * Greys are chosen to keep WCAG AA contrast on both the page and the soft panels.
+ */
 :root {
-  --bg: #fbfaf8;
-  --fg: #1b1a17;
-  --muted: #5d5a53;
+  --bg: #fcfcfb;
+  --fg: #0d0d0c;
+  --muted: #646461;
+  --subtle: #8a8a86;
   --card: #ffffff;
-  --line: #e6e2da;
-  --accent: #2f5bd3;
+  --line: #e9e8e4;
+  --soft: #f3f3f1;
+  --accent: #c2410c;
   --accent-fg: #ffffff;
   --ok: #17794a;
   --warn: #9a5b00;
   --bad: #b42318;
-  --soft: #f2f0ec;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121214;
-    --fg: #ecebe8;
-    --muted: #a7a49c;
-    --card: #1a1a1d;
-    --line: #2c2c31;
-    --accent: #8ea8ff;
-    --accent-fg: #0e1020;
-    --ok: #5fd39a;
-    --warn: #f0b45a;
-    --bad: #ff8a80;
-    --soft: #1f1f23;
-  }
+  --ink: #171614;
+  --ink-fg: #f4f3ef;
+  --ink-muted: #a9a69f;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-card: var(--card);
   --color-line: var(--line);
   --color-accent: var(--accent);
@@ -42,18 +36,29 @@
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --color-soft: var(--soft);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 body {
+  overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.022em;
 }
 
 a {
@@ -61,20 +66,92 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--fg);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
+/* ── Buttons: small pills ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  transition: background-color 150ms, opacity 150ms;
+}
+.btn-primary {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-primary:hover {
+  opacity: 0.85;
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+}
+.btn-secondary {
+  background: var(--soft);
+  color: var(--fg);
+}
+.btn-secondary:hover {
+  background: var(--line);
+}
+
+/* ── Eyebrow and two-tone headings ────────────────────────────────────────── */
+.eyebrow {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* ── Gradient orb: the site's single decorative motif ──────────────────────── */
+.orb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 28%, #ffd8a8 0%, transparent 38%),
+    radial-gradient(circle at 70% 65%, #d9381e 0%, transparent 55%),
+    radial-gradient(circle at 40% 75%, #f0782f 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, #f59a4a 0%, #e4572e 70%);
+  box-shadow:
+    inset -18px -24px 60px rgba(150, 30, 10, 0.35),
+    inset 14px 18px 40px rgba(255, 235, 210, 0.45);
+}
+.orb-calm {
+  background:
+    radial-gradient(circle at 30% 30%, #f9e3c8 0%, transparent 40%),
+    radial-gradient(circle at 65% 70%, #7a9a5a 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, #e9a15c 0%, #c4532d 75%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orb {
+    animation: orb-drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes orb-drift {
+    to {
+      filter: hue-rotate(-12deg) saturate(1.08);
+      transform: rotate(10deg) scale(1.02);
+    }
+  }
+}
+
+/* ── Long-form text ───────────────────────────────────────────────────────── */
+.prose-site {
+  color: var(--fg);
+}
 .prose-site p {
   line-height: 1.75;
   margin-top: 0.9rem;
+  color: #3a3a37;
 }
 .prose-site h2 {
-  font-size: 1.35rem;
-  font-weight: 650;
-  margin-top: 2.25rem;
-  letter-spacing: -0.01em;
+  font-size: 1.5rem;
+  font-weight: 450;
+  margin-top: 2.5rem;
 }
 .prose-site ul {
   list-style: disc;
@@ -84,10 +161,12 @@ a {
 .prose-site li {
   margin-top: 0.35rem;
   line-height: 1.65;
+  color: #3a3a37;
 }
 .prose-site a {
-  color: var(--accent);
+  color: var(--fg);
   text-decoration: underline;
+  text-decoration-color: var(--subtle);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -99,4 +178,12 @@ a {
       opacity: 0.35;
     }
   }
+}
+
+/* Horizontal nav on phones scrolls without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

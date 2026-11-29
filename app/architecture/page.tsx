@@ -25,9 +25,9 @@ const PIPELINE: { label: string; kind: "gov" | "tool" | "agent"; note: string }[
 ];
 
 const KIND_STYLE = {
-  gov: "border-bad/50 bg-bad/5",
-  tool: "border-line bg-card",
-  agent: "border-accent/60 bg-accent/5",
+  gov: "border-fg bg-card",
+  tool: "border-transparent bg-soft",
+  agent: "border-accent/50 bg-accent/[0.06]",
 } as const;
 
 const ROSTER = [
@@ -59,19 +59,19 @@ export default function ArchitecturePage() {
       </PageIntro>
 
       <section aria-labelledby="flow">
-        <h2 id="flow" className="text-2xl font-semibold tracking-tight">
+        <h2 id="flow" className="text-[1.65rem] font-normal leading-tight sm:text-3xl">
           What happens during one audit?
         </h2>
         <p className="mt-2 max-w-3xl text-muted">
-          Each step runs only if the previous one passed. Red boxes are governance gates, blue boxes are AI agents, plain
+          Each step runs only if the previous one passed. Outlined boxes are governance gates, orange boxes are AI agents, grey
           boxes are deterministic code.
         </p>
         <ol className="mt-6 grid gap-2">
           {PIPELINE.map((p, i) => (
-            <li key={p.label} className={`flex items-start gap-4 rounded-xl border p-4 ${KIND_STYLE[p.kind]}`}>
+            <li key={p.label} className={`flex items-start gap-4 rounded-2xl border p-4 ${KIND_STYLE[p.kind]}`}>
               <span className="font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
               <span>
-                <span className="font-semibold">{p.label}</span>
+                <span className="font-medium">{p.label}</span>
                 <span className="block text-sm text-muted">{p.note}</span>
               </span>
             </li>
@@ -80,13 +80,13 @@ export default function ArchitecturePage() {
       </section>
 
       <section aria-labelledby="roster" className="mt-14">
-        <h2 id="roster" className="text-2xl font-semibold tracking-tight">
+        <h2 id="roster" className="text-[1.65rem] font-normal leading-tight sm:text-3xl">
           Which agents are there, and what does each one do?
         </h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-line">
+        <div className="mt-4 overflow-x-auto rounded-2xl bg-soft px-2">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Agent roster</caption>
-            <thead className="bg-soft text-xs uppercase tracking-wider text-muted">
+            <thead className="text-xs text-muted">
               <tr>
                 <th className="px-3 py-2">Component</th>
                 <th className="px-3 py-2">Kind</th>

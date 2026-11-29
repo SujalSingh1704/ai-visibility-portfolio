@@ -60,15 +60,15 @@ export default function GovernancePage() {
             ],
             ["SHA-256", `${loaded.sha256.slice(0, 16)}…`],
           ].map(([k, v]) => (
-            <div key={k} className="rounded-xl border border-line bg-card p-4 text-sm">
+            <div key={k} className="rounded-2xl bg-soft p-4 text-sm">
               <p className="text-muted">{k}</p>
-              <p className="mt-1 break-words font-semibold">{v}</p>
+              <p className="mt-1 break-words font-medium">{v}</p>
             </div>
           ))}
         </section>
       ) : (
         <div role="alert" className="rounded-xl border border-bad p-4 text-sm">
-          <p className="font-semibold text-bad">Rulebook invalid — all audits are refused</p>
+          <p className="font-medium text-bad">Rulebook invalid — all audits are refused</p>
           <ul className="mt-2 list-disc pl-5">
             {loaded.errors.map((e) => (
               <li key={e}>{e}</li>
@@ -78,7 +78,7 @@ export default function GovernancePage() {
       )}
 
       <section aria-labelledby="live" className="mt-12">
-        <h2 id="live" className="text-2xl font-semibold tracking-tight">
+        <h2 id="live" className="text-[1.65rem] font-normal leading-tight sm:text-3xl">
           What is the live status?
         </h2>
         <p className="mt-2 max-w-3xl text-muted">
@@ -90,7 +90,7 @@ export default function GovernancePage() {
       </section>
 
       <section aria-labelledby="site" className="mt-12">
-        <h2 id="site" className="text-2xl font-semibold tracking-tight">
+        <h2 id="site" className="text-[1.65rem] font-normal leading-tight sm:text-3xl">
           Is this website compliant?
         </h2>
         <p className="mt-2 max-w-3xl text-muted">
@@ -101,24 +101,24 @@ export default function GovernancePage() {
 
       {loaded.ok ? (
         <section aria-labelledby="rules" className="mt-12">
-          <h2 id="rules" className="text-2xl font-semibold tracking-tight">
+          <h2 id="rules" className="text-[1.65rem] font-normal leading-tight sm:text-3xl">
             Which rules are enforced, and when?
           </h2>
           <p className="mt-2 max-w-3xl text-muted">
-            <span className="font-semibold">Core</span> rules are invariants the rulebook cannot remove or downgrade.{" "}
-            <span className="font-semibold">Block</span> stops the run; <span className="font-semibold">warn</span> is
+            <span className="font-medium">Core</span> rules are invariants the rulebook cannot remove or downgrade.{" "}
+            <span className="font-medium">Block</span> stops the run; <span className="font-medium">warn</span> is
             recorded and shown.
           </p>
           {STAGES.map(({ stage, title, when }) => {
             const rules: Rule[] = stageRules(loaded.rulebook)[stage];
             return (
               <div key={stage} className="mt-8">
-                <h3 className="text-lg font-semibold">{title}</h3>
+                <h3 className="text-lg font-medium">{title}</h3>
                 <p className="text-sm text-muted">{when}</p>
-                <div className="mt-3 overflow-x-auto rounded-xl border border-line">
+                <div className="mt-3 overflow-x-auto rounded-2xl bg-soft px-2">
                   <table className="w-full text-left text-sm">
                     <caption className="sr-only">{title}</caption>
-                    <thead className="bg-soft text-xs uppercase tracking-wider text-muted">
+                    <thead className="text-xs text-muted">
                       <tr>
                         <th className="px-3 py-2">ID</th>
                         <th className="px-3 py-2">Rule</th>
@@ -133,7 +133,7 @@ export default function GovernancePage() {
                           <td className="px-3 py-2">
                             {r.title}
                             {mandatory.has(`${stage}:${r.check}`) ? (
-                              <span className="ml-2 rounded bg-soft px-1.5 py-0.5 text-xs font-semibold">core</span>
+                              <span className="ml-2 rounded bg-soft px-1.5 py-0.5 text-xs font-medium">core</span>
                             ) : null}
                           </td>
                           <td className="px-3 py-2 text-muted">{r.why}</td>

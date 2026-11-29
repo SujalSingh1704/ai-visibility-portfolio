@@ -20,9 +20,9 @@ export default function InsightsPage() {
       </PageIntro>
       <ul className="grid gap-4">
         {insights.map((a) => (
-          <li key={a.slug} className="rounded-xl border border-line bg-card p-6">
-            <h2 className="text-xl font-semibold">
-              <Link href={`/insights/${a.slug}`} className="hover:text-accent">
+          <li key={a.slug} className="rounded-2xl bg-soft p-6">
+            <h2 className="text-xl font-medium">
+              <Link href={`/insights/${a.slug}`} className="hover:underline">
                 {a.title}
               </Link>
             </h2>

@@ -29,7 +29,7 @@ export default function AboutPage() {
             <h2>Where have I worked?</h2>
             {profile.experience.map((x) => (
               <section key={x.role + x.org} className="mt-5">
-                <h3 className="font-semibold">
+                <h3 className="font-medium">
                   {x.role}, {x.org}
                 </h3>
                 <p className="!mt-1 text-sm text-muted">

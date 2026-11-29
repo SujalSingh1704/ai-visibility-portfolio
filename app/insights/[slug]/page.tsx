@@ -40,7 +40,7 @@ export default async function InsightPage({ params }: Props) {
           ← All insights
         </Link>
       </nav>
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{a.title}</h1>
+      <h1 className="text-4xl font-normal leading-[1.08] sm:text-5xl">{a.title}</h1>
       <p className="mt-3 text-sm text-muted">
         By{" "}
         <Link href="/about" className="underline">
@@ -50,8 +50,8 @@ export default async function InsightPage({ params }: Props) {
         <time dateTime={a.dateModified}>{a.dateModified}</time>
       </p>
 
-      <aside className="mt-8 rounded-xl border border-line bg-soft p-5" aria-label="Summary">
-        <p className="text-sm font-semibold uppercase tracking-wider text-accent">TL;DR</p>
+      <aside className="mt-8 rounded-2xl bg-soft p-5" aria-label="Summary">
+        <p className="eyebrow">TL;DR</p>
         <p className="mt-2 leading-relaxed">{a.tldr}</p>
       </aside>
 
@@ -76,7 +76,7 @@ export default async function InsightPage({ params }: Props) {
         <h2>Frequently asked questions</h2>
         {a.faqs.map((f) => (
           <div key={f.q}>
-            <h3 className="mt-5 font-semibold">{f.q}</h3>
+            <h3 className="mt-5 font-medium">{f.q}</h3>
             <p className="!mt-1">{f.a}</p>
           </div>
         ))}

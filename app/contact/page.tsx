@@ -22,16 +22,16 @@ export default function ContactPage() {
       <ul className="grid max-w-xl gap-3">
         {profile.email ? (
           <li>
-            <a href={`mailto:${profile.email}`} className="block rounded-xl border border-line bg-card p-5 hover:bg-soft">
-              <span className="font-semibold">Email</span>
+            <a href={`mailto:${profile.email}`} className="block rounded-2xl bg-soft p-5 hover:bg-soft">
+              <span className="font-medium">Email</span>
               <span className="mt-1 block text-muted">{profile.email}</span>
             </a>
           </li>
         ) : null}
         {profile.links.map((l) => (
           <li key={l.url}>
-            <a href={l.url} rel="me noopener" className="block rounded-xl border border-line bg-card p-5 hover:bg-soft">
-              <span className="font-semibold">{l.label}</span>
+            <a href={l.url} rel="me noopener" className="block rounded-2xl bg-soft p-5 hover:bg-soft">
+              <span className="font-medium">{l.label}</span>
               <span className="mt-1 block break-all text-muted">{l.url}</span>
             </a>
           </li>

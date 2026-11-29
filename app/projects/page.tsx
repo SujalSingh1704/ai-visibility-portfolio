@@ -20,9 +20,9 @@ export default function ProjectsPage() {
       </PageIntro>
       <ul className="grid gap-4">
         {projects.map((p) => (
-          <li key={p.slug} className="rounded-xl border border-line bg-card p-6">
-            <h2 className="text-xl font-semibold">
-              <Link href={`/projects/${p.slug}`} className="hover:text-accent">
+          <li key={p.slug} className="rounded-2xl bg-soft p-6">
+            <h2 className="text-xl font-medium">
+              <Link href={`/projects/${p.slug}`} className="hover:underline">
                 {p.title}
               </Link>
             </h2>

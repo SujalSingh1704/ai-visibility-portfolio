@@ -108,7 +108,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       type="button"
-      className="rounded-md border border-line px-2 py-1 text-xs hover:bg-soft"
+      className="rounded-full bg-soft px-3 py-1 text-xs hover:bg-line"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -126,7 +126,7 @@ function CopyButton({ text }: { text: string }) {
 
 function VerdictTable({ title, verdict, note }: { title: string; verdict: Verdict; note?: string }) {
   return (
-    <details className="rounded-lg border border-line bg-card p-3" open={!verdict.passed}>
+    <details className="rounded-xl bg-soft p-3" open={!verdict.passed}>
       <summary className="cursor-pointer text-sm font-medium">
         <span className={verdict.passed ? "text-ok" : "text-bad"}>{verdict.passed ? "✓" : "✕"}</span> {title}
         {note ? <span className="text-muted"> — {note}</span> : null}
@@ -155,7 +155,7 @@ function VerdictTable({ title, verdict, note }: { title: string; verdict: Verdic
 function FindingCard({ f }: { f: Finding }) {
   const sev = { critical: "bg-bad text-bg", high: "bg-warn text-bg", medium: "bg-soft", low: "bg-soft" }[f.severity];
   return (
-    <li className="rounded-xl border border-line bg-card p-4">
+    <li className="rounded-2xl bg-soft p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className={`rounded px-2 py-0.5 font-medium ${sev}`}>{f.severity}</span>
         <span className="rounded bg-soft px-2 py-0.5">{f.pillar}</span>
@@ -164,7 +164,7 @@ function FindingCard({ f }: { f: Finding }) {
           {f.source === "agent" ? "AI agent" : "measured check"} · effort {f.effort}
         </span>
       </div>
-      <p className="mt-2 font-semibold">{f.title}</p>
+      <p className="mt-2 font-medium">{f.title}</p>
       <p className="mt-1 text-sm text-muted">
         Evidence: <code className="font-mono">{f.evidence.field}</code> = {f.evidence.observed}
       </p>
@@ -288,7 +288,7 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
   return (
     <div>
       <form
-        className="rounded-2xl border border-line bg-card p-5"
+        className="rounded-3xl bg-soft p-5"
         onSubmit={(ev) => {
           ev.preventDefault();
           if (url.trim()) void run(url.trim());
@@ -306,12 +306,12 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
             placeholder="https://example.com/page"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            className="min-w-0 flex-1 rounded-lg border border-line bg-bg px-3 py-2.5 font-mono text-sm"
+            className="min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2.5 font-mono text-sm"
           />
           <button
             type="submit"
             disabled={running}
-            className="rounded-lg bg-accent px-5 py-2.5 font-medium text-accent-fg hover:opacity-90 disabled:opacity-50"
+            className="btn btn-primary"
           >
             {running ? "Auditing…" : "Run audit"}
           </button>
@@ -325,15 +325,15 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
         </label>
         <div className="mt-4 flex flex-wrap gap-2 text-xs">
           <span className="py-1 text-muted">Try:</span>
-          <button type="button" className="rounded-md border border-line px-2 py-1 hover:bg-soft" onClick={() => setUrl(siteUrl)}>
+          <button type="button" className="rounded-full bg-soft px-3 py-1 hover:bg-line" onClick={() => setUrl(siteUrl)}>
             This site
           </button>
-          <button type="button" className="rounded-md border border-line px-2 py-1 hover:bg-soft" onClick={() => setUrl("https://example.com/")}>
+          <button type="button" className="rounded-full bg-soft px-3 py-1 hover:bg-line" onClick={() => setUrl("https://example.com/")}>
             example.com
           </button>
           <button
             type="button"
-            className="rounded-md border border-line px-2 py-1 hover:bg-soft"
+            className="rounded-full bg-soft px-3 py-1 hover:bg-line"
             onClick={() => setUrl("http://169.254.169.254/latest/meta-data/")}
             title="A cloud-metadata address — the SSRF guard (PRE-02) should block it"
           >
@@ -344,8 +344,8 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
 
       {started ? (
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <section aria-labelledby="timeline" className="rounded-2xl border border-line bg-card p-5">
-            <h2 id="timeline" className="font-semibold">
+          <section aria-labelledby="timeline" className="rounded-3xl bg-soft p-5">
+            <h2 id="timeline" className="font-medium">
               Live pipeline
             </h2>
             <ol className="mt-3 space-y-2 text-sm">
@@ -364,12 +364,12 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
                 );
               })}
             </ol>
-            <h3 className="mt-5 text-sm font-semibold">Agents</h3>
+            <h3 className="mt-5 text-sm font-medium">Agents</h3>
             <ul className="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
               {AGENTS.map((a) => {
                 const st = agents[a.id];
                 return (
-                  <li key={a.id} className="rounded-lg border border-line p-2" title={st.detail}>
+                  <li key={a.id} className="rounded-xl bg-card p-2.5" title={st.detail}>
                     <span className={ICON_TONE[st.status]}>{ICON[st.status]}</span> {a.label}
                     <span className="block text-muted">{st.ms ? `${(st.ms / 1000).toFixed(1)} s` : st.status}</span>
                   </li>
@@ -378,8 +378,8 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
             </ul>
           </section>
 
-          <section aria-labelledby="gov" className="rounded-2xl border border-line bg-card p-5">
-            <h2 id="gov" className="font-semibold">
+          <section aria-labelledby="gov" className="rounded-3xl bg-soft p-5">
+            <h2 id="gov" className="font-medium">
               Governance trace
             </h2>
             {rulebook ? (
@@ -402,7 +402,7 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
 
       {blocked ? (
         <div role="alert" className="mt-6 rounded-2xl border border-bad p-5">
-          <p className="font-semibold text-bad">⛔ Blocked by governance ({blocked.stage})</p>
+          <p className="font-medium text-bad">⛔ Blocked by governance ({blocked.stage})</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {blocked.reasons.map((r) => (
               <li key={r}>{r}</li>
@@ -414,7 +414,7 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
 
       {error ? (
         <div role="alert" className="mt-6 rounded-2xl border border-warn p-5 text-sm">
-          <p className="font-semibold text-warn">The audit could not finish</p>
+          <p className="font-medium text-warn">The audit could not finish</p>
           <p className="mt-1">{error}</p>
         </div>
       ) : null}
@@ -423,7 +423,7 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
         <section aria-labelledby="results" className="mt-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 id="results" className="text-2xl font-semibold tracking-tight">
+              <h2 id="results" className="text-[1.65rem] font-normal leading-tight sm:text-3xl">
                 Results for <span className="break-all">{report.finalUrl}</span>
               </h2>
               <p className="mt-1 text-sm text-muted">
@@ -435,14 +435,14 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
             <div className="flex gap-2 text-sm">
               <button
                 type="button"
-                className="rounded-lg border border-line px-3 py-2 hover:bg-soft"
+                className="btn btn-secondary"
                 onClick={() => download(`visibility-lab-${report.runId}.md`, toMarkdown(report), "text/markdown")}
               >
                 Download report (.md)
               </button>
               <button
                 type="button"
-                className="rounded-lg border border-line px-3 py-2 hover:bg-soft"
+                className="btn btn-secondary"
                 onClick={() =>
                   download(`visibility-lab-trace-${report.runId}.json`, JSON.stringify({ report, events: events.current }, null, 2), "application/json")
                 }
@@ -453,16 +453,16 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-5">
-            <div className="rounded-2xl border border-line bg-card p-5 sm:col-span-1">
+            <div className="rounded-3xl bg-soft p-5 sm:col-span-1">
               <p className="text-sm text-muted">Overall</p>
-              <p className={`text-4xl font-semibold ${tone(report.overall)}`}>{report.overall}</p>
+              <p className={`text-4xl font-medium ${tone(report.overall)}`}>{report.overall}</p>
             </div>
             {PILLARS.map((p) => {
               const s = report.scores[p];
               return (
-                <div key={p} className="rounded-2xl border border-line bg-card p-5">
+                <div key={p} className="rounded-3xl bg-soft p-5">
                   <p className="text-sm text-muted">{p}</p>
-                  <p className={`text-3xl font-semibold ${tone(s.final)}`}>{s.final}</p>
+                  <p className={`text-3xl font-medium ${tone(s.final)}`}>{s.final}</p>
                   <p className="mt-1 text-xs text-muted">
                     measured {s.base}
                     {s.ai !== null ? ` · AI ${s.ai}` : ""} · {s.passed}/{s.total} checks
@@ -473,8 +473,8 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
           </div>
 
           {report.plan ? (
-            <div className="mt-6 rounded-2xl border border-line bg-card p-5 text-sm">
-              <p className="font-semibold">Orchestrator plan</p>
+            <div className="mt-6 rounded-3xl bg-soft p-5 text-sm">
+              <p className="font-medium">Orchestrator plan</p>
               <p className="mt-1 text-muted">
                 Page type <strong>{report.plan.pageType}</strong> · intent: {report.plan.primaryIntent}
               </p>
@@ -485,8 +485,8 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
           {Object.keys(report.summaries).length ? (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {PILLARS.filter((p) => report.summaries[p]).map((p) => (
-                <div key={p} className="rounded-xl border border-line bg-card p-4 text-sm">
-                  <p className="font-semibold">{p} agent</p>
+                <div key={p} className="rounded-2xl bg-soft p-4 text-sm">
+                  <p className="font-medium">{p} agent</p>
                   <p className="mt-1 text-muted">{report.summaries[p]}</p>
                 </div>
               ))}
@@ -494,14 +494,14 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
           ) : null}
 
           <div className="mt-8 flex flex-wrap items-center gap-2">
-            <h3 className="mr-2 text-lg font-semibold">Findings ({report.findings.length})</h3>
+            <h3 className="mr-2 text-lg font-medium">Findings ({report.findings.length})</h3>
             {(["ALL", ...PILLARS] as const).map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => setFilter(p)}
                 aria-pressed={filter === p}
-                className={`rounded-md border px-2.5 py-1 text-xs ${filter === p ? "border-accent text-accent" : "border-line"}`}
+                className={`rounded-full border px-3 py-1 text-xs ${filter === p ? "border-fg bg-fg text-bg" : "border-line"}`}
               >
                 {p}
               </button>
@@ -516,7 +516,7 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
 
           {report.suggestions ? (
             <div className="mt-10">
-              <h3 className="text-lg font-semibold">Ready-to-paste fixes (Content optimiser agent)</h3>
+              <h3 className="text-lg font-medium">Ready-to-paste fixes (Content optimiser agent)</h3>
               <p className="text-sm text-muted">AI-drafted from the page&apos;s own facts. Review before publishing.</p>
               <dl className="mt-4 grid gap-3">
                 {(
@@ -526,15 +526,15 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
                     ["Answer block", report.suggestions.answerBlock],
                   ] as const
                 ).map(([k, v]) => (
-                  <div key={k} className="rounded-xl border border-line bg-card p-4">
-                    <dt className="flex items-center justify-between text-sm font-semibold">
+                  <div key={k} className="rounded-2xl bg-soft p-4">
+                    <dt className="flex items-center justify-between text-sm font-medium">
                       {k} <CopyButton text={v} />
                     </dt>
                     <dd className="mt-1 text-sm">{v}</dd>
                   </div>
                 ))}
-                <div className="rounded-xl border border-line bg-card p-4">
-                  <dt className="text-sm font-semibold">FAQs</dt>
+                <div className="rounded-2xl bg-soft p-4">
+                  <dt className="text-sm font-medium">FAQs</dt>
                   <dd className="mt-1 space-y-2 text-sm">
                     {report.suggestions.faqs.map((f) => (
                       <p key={f.q}>
@@ -544,12 +544,12 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
                   </dd>
                 </div>
                 {report.suggestions.jsonLd ? (
-                  <div className="rounded-xl border border-line bg-card p-4">
-                    <dt className="flex items-center justify-between text-sm font-semibold">
+                  <div className="rounded-2xl bg-soft p-4">
+                    <dt className="flex items-center justify-between text-sm font-medium">
                       JSON-LD <CopyButton text={JSON.stringify(report.suggestions.jsonLd, null, 2)} />
                     </dt>
                     <dd>
-                      <pre className="mt-2 overflow-x-auto rounded-lg bg-soft p-3 text-xs">
+                      <pre className="mt-2 overflow-x-auto rounded-xl bg-card p-3 text-xs">
                         {JSON.stringify(report.suggestions.jsonLd, null, 2)}
                       </pre>
                     </dd>
@@ -560,8 +560,8 @@ export function LabClient({ siteUrl }: { siteUrl: string }) {
           ) : null}
 
           {report.dropped.length ? (
-            <div className="mt-8 rounded-2xl border border-line bg-card p-5 text-sm">
-              <p className="font-semibold">Removed by the critic agent ({report.dropped.length})</p>
+            <div className="mt-8 rounded-3xl bg-soft p-5 text-sm">
+              <p className="font-medium">Removed by the critic agent ({report.dropped.length})</p>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
                 {report.dropped.map((d) => (
                   <li key={d.id}>
