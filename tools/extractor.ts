@@ -66,6 +66,13 @@ export interface PageFacts {
   forms: { inputs: number; unlabeled: number };
   /** Page landmarks that help browser agents find the main content and navigation. */
   landmarks: { main: boolean; nav: boolean };
+  /**
+   * What kind of page this is. Leading sites only use article patterns (question headings,
+   * bylines, dates, citations) on content pages, so some checks apply to "content" pages only.
+   * home = the site root; article = typed as an article; content = article or a long non-home page.
+   */
+  pageKind: "home" | "article" | "page";
+  isContent: boolean;
   textSample: string;
 }
 
@@ -108,6 +115,8 @@ function fleschReadingEase(text: string): number {
   const score = 206.835 - 1.015 * (ws.length / sentences.length) - 84.6 * (syl / ws.length);
   return Math.round(Math.max(0, Math.min(100, score)));
 }
+
+const ARTICLE_TYPES = ["Article", "BlogPosting", "NewsArticle", "TechArticle", "Report", "ScholarlyArticle"];
 
 function collectTypes(
   node: unknown,
@@ -282,6 +291,21 @@ export function extractFacts(input: {
     .filter((el) => CTA.test($(el).text()))
     .length;
 
+  const ogType = attr('meta[property="og:type"]', "content");
+  const finalPath = (() => {
+    try {
+      return new URL(input.finalUrl).pathname;
+    } catch {
+      return "/";
+    }
+  })();
+  const pageKind: PageFacts["pageKind"] =
+    finalPath === "/" || finalPath === ""
+      ? "home"
+      : ARTICLE_TYPES.some((t) => types.has(t)) || ogType === "article"
+        ? "article"
+        : "page";
+
   const author =
     attr('meta[name="author" i]', "content") ?? ldAuthor ?? ($('[rel="author"]').first().text().trim() || null);
   const datePublished =
@@ -356,6 +380,8 @@ export function extractFacts(input: {
     robotsTxt: { status: input.robots.status, aiBots: input.robots.aiBots, sitemaps: input.robots.sitemaps.slice(0, 5) },
     llmsTxt: input.llmsTxt,
     sitemap: input.sitemap,
+    pageKind,
+    isContent: pageKind === "article" || (pageKind === "page" && ws.length >= 600),
     alternates: [...new Set(alternates)],
     forms: { inputs: controls.length, unlabeled },
     landmarks,

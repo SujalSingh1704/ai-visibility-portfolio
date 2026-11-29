@@ -141,6 +141,44 @@ export default function ArchitecturePage() {
           </li>
         </ul>
 
+        <h2 id="calibration">How are the checks calibrated?</h2>
+        <p>
+          The 41 checks are tuned against sites that lead in search and AI visibility: Amazon, Walmart, Gainframe, HubSpot
+          and Google. Their home pages and their GEO articles were audited, and a rule was relaxed or scoped wherever all of
+          them deliberately do something else, so a strong site is not marked down for a sensible choice.
+        </p>
+        <ul>
+          <li>
+            <strong>Article checks apply to content pages only.</strong> Question headings, direct answers, author, dates,
+            statistics, citations, FAQ markup, definitions and feeds are checked on articles and long pages, not on home
+            pages. HubSpot&apos;s and Gainframe&apos;s GEO articles use these patterns; none of the five home pages do.
+          </li>
+          <li>
+            <strong>Breadcrumbs are not expected on a home page.</strong>
+          </li>
+          <li>
+            <strong>Titles up to 70 characters, descriptions up to 170.</strong> Google, HubSpot and Gainframe publish
+            titles of 65–106 characters and Walmart a 179-character description; longer text is only cut off in results.
+          </li>
+          <li>
+            <strong>Emerging signals carry less weight.</strong> Only HubSpot publishes llms.txt and only Walmart declares a
+            schema action, so llms.txt, potentialAction and sameAs are low-weight checks.
+          </li>
+          <li>
+            <strong>WebSite counts as a page type</strong>, as on Walmart&apos;s and Google&apos;s pages, and one unnamed
+            link in fifty is tolerated.
+          </li>
+          <li>
+            <strong>Bot checks are refused, not scored.</strong> Amazon answers automated requests with HTTP 202 and a 2 KB
+            challenge page. Visibility Lab now stops with an explanation instead of scoring that page.
+          </li>
+        </ul>
+        <p>
+          With these rules the leaders&apos; pages score 89–98 overall (HubSpot&apos;s GEO article 98, Walmart&apos;s
+          and HubSpot&apos;s home pages 94, Gainframe&apos;s 89). Google&apos;s home page stays low at 46 because it is a
+          search box with almost no content, which is accurate.
+        </p>
+
         <h2>Which technologies are used?</h2>
         <p>
           Next.js and TypeScript on Vercel, OpenAI&apos;s open-weight gpt-oss-20b and gpt-oss-120b models served by Groq&apos;s OpenAI-compatible API, Zod for

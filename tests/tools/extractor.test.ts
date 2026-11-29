@@ -97,4 +97,31 @@ describe("extractor + deterministic checks", () => {
     expect(ids).not.toContain("ADO-05");
     expect(ids).not.toContain("ADO-08");
   });
+  it("applies article checks only to content pages, as leading sites do", () => {
+    const home = facts(POOR_HTML);
+    expect(home.pageKind).toBe("home");
+    const homeRun = runHeuristics(home);
+    expect(homeRun.skippedIds).toEqual(expect.arrayContaining(["GEO-07", "GEO-08", "GEO-03", "SCO-05", "ADO-04"]));
+    expect(homeRun.findings.map((x) => x.id)).not.toContain("GEO-07");
+
+    const article = extractFacts({
+      url: "https://jane.example.org/blog/post",
+      finalUrl: "https://jane.example.org/blog/post",
+      status: 200,
+      html: `<html lang="en"><head><title>A post about pipelines and data quality</title>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"x"}</script>
+        </head><body><main><h1>Post</h1><p>Short.</p></main></body></html>`,
+      responseMs: 100,
+      bytes: 500,
+      truncated: false,
+      robots,
+      llmsTxt: { found: false, bytes: 0 },
+      sitemap: { found: true, url: "https://jane.example.org/sitemap.xml" },
+    });
+    expect(article.pageKind).toBe("article");
+    expect(article.isContent).toBe(true);
+    const articleRun = runHeuristics(article);
+    expect(articleRun.skippedIds).toEqual([]);
+    expect(articleRun.findings.map((x) => x.id)).toEqual(expect.arrayContaining(["GEO-07", "GEO-08", "SCO-05"]));
+  });
 });

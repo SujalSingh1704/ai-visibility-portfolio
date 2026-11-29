@@ -187,3 +187,8 @@ a {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Anchored headings stay clear of the sticky header. */
+[id] {
+  scroll-margin-top: 5rem;
+}

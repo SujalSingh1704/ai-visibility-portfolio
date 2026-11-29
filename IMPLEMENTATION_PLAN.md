@@ -15,7 +15,7 @@
 | 6. Content, architecture and governance pages | Done |
 | 7. Deploy and measure | Live at https://sujal-kumar-singh.vercel.app |
 
-Verification: `npm run typecheck` clean · `npm test` 83/83 · `npm run build` passes preflight and **12/12 site rules** ·
+Verification: `npm run typecheck` clean · `npm test` 85/85 · `npm run build` passes preflight and **12/12 site rules** ·
 live smoke test (example.com audited; `169.254.169.254` blocked by PRE-02; missing consent blocked by PRE-03).
 
 ---
@@ -177,7 +177,26 @@ Groq's free tier allows **8,000 tokens per minute per model**. One audit needs a
 ### 4.5 Scoring
 
 `final = base (41 weighted checks) + clamp(AI score − base, ±15)`, enforced again by output rule OUT-05.
-Scores are reproducible because the AI can only nudge them.
+Scores are reproducible because the AI can only nudge them. A check that does not apply to the page type
+(see 4.6) counts neither for nor against the pillar.
+
+### 4.6 Calibration against leading sites
+
+The checks were calibrated on 2026-11-29 against Amazon, Walmart, Gainframe, HubSpot and Google: their home pages
+plus Gainframe's GEO case study, HubSpot's GEO article and Google's SEO Starter Guide, audited with the Lab itself.
+
+| Observation on the leading sites | Rule change |
+|---|---|
+| None of the five home pages use question headings, answer blocks, bylines, dates, citations, FAQ markup or feeds; their GEO articles do | GEO-03…09, SCO-06, SCO-07, ADO-04 apply to content pages only (an article type, or a non-home page of 600+ words) |
+| Home pages have no breadcrumb trail | SCO-05 applies to non-home pages |
+| Titles of 65–106 characters (Google, HubSpot, Gainframe); a 179-character description (Walmart) | SEO-01 30–70 characters, medium; SEO-02 70–170 characters |
+| llms.txt only on HubSpot; potentialAction only on Walmart; sameAs missing on several | ADO-01, ADO-05, SCO-04 weight 1, severity low |
+| `WebSite` used as the page-level type (Walmart, Google) | SCO-03 accepts WebSite and other page types |
+| One unnamed link on Walmart and HubSpot | ADO-07 tolerates up to 2% unnamed links |
+| Amazon answers HTTP 202 with a 2 KB bot check | Any non-200 success, or a page with no title, heading or text, stops the audit with an explanation instead of a score |
+
+Result: Walmart 94, HubSpot 94, Gainframe 89, HubSpot GEO article 98, Gainframe case study 89; Google's home page
+(a search box) 46; Amazon refused. The same rules score this site's home page 98.
 
 ---
 

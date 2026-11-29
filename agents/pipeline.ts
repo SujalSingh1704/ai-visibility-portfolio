@@ -262,6 +262,12 @@ export async function runAudit(input: AuditInput, deps: AuditDeps, emitRaw: Emit
     emit({ type: "step", step: "fetch", status: "running", detail: target.toString() });
     const page = await deps.fetcher(target.toString(), { userAgent: ua, timeoutMs: 10_000, maxBytes: 2_000_000 });
     if (page.status >= 400) throw new Error(`The page returned HTTP ${page.status}`);
+    // A 2xx other than 200 (e.g. Amazon's 202) is a bot check or placeholder, not the real page.
+    if (page.status !== 200) {
+      throw new Error(
+        `The site answered HTTP ${page.status} with ${Math.round(page.bytes / 1024)} KB instead of the page — it is likely blocking automated audits, so there is nothing real to score`,
+      );
+    }
     if (!/html/i.test(page.headers["content-type"] ?? "text/html")) {
       throw new Error(`Not an HTML page (${page.headers["content-type"]})`);
     }
@@ -303,12 +309,20 @@ export async function runAudit(input: AuditInput, deps: AuditDeps, emitRaw: Emit
       sitemap: { found: sitemap.found, url: sitemap.found ? sitemapUrl : null },
     });
     time("extract", t);
-    emit({ type: "step", step: "extract", status: "done", detail: `${facts.wordCount} words · ${facts.headings.length} headings · ${facts.jsonLd.blocks} JSON-LD` });
+    emit({ type: "step", step: "extract", status: "done", detail: `${facts.wordCount} words · ${facts.headings.length} headings · ${facts.jsonLd.blocks} JSON-LD · ${facts.isContent ? "content page" : facts.pageKind === "home" ? "home page" : "page"}` });
+    if (!facts.title && facts.h1.length === 0 && facts.wordCount < 20) {
+      throw new Error("The page has no title, no heading and almost no text in its HTML — it may need JavaScript or be a bot check, so it cannot be scored");
+    }
 
     // ── 5. DETERMINISTIC CHECKS ──────────────────────────────────────────────
     lastStage = "checks";
     const heur = runHeuristics(facts);
-    emit({ type: "step", step: "checks", status: "done", detail: `${heur.passedIds.length}/${heur.passedIds.length + heur.findings.length} checks passed` });
+    emit({
+      type: "step",
+      step: "checks",
+      status: "done",
+      detail: `${heur.passedIds.length}/${heur.passedIds.length + heur.findings.length} checks passed${heur.skippedIds.length ? ` · ${heur.skippedIds.length} not applicable to this page` : ""}`,
+    });
 
     // ── 6. AI AGENTS ─────────────────────────────────────────────────────────
     let plan: AuditPlan | null = null;

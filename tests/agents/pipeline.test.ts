@@ -147,6 +147,14 @@ describe("governed audit pipeline", () => {
     expect(blocked?.reasons[0]).toMatch(/^PRE-06 — robots\.txt disallows .* redirect target/);
   });
 
+  it("refuses to score a bot-check response instead of the real page (HTTP 202)", async () => {
+    const r = { ...routes(), [`${ORIGIN}/`]: { status: 202, body: "<html><head></head><body><script></script></body></html>" } };
+    const { report, events } = await run(`${ORIGIN}/`, deps({ fetcher: fakeFetcher(r) }));
+    expect(report).toBeNull();
+    const err = events.find((e) => e.type === "error");
+    expect(err && "message" in err ? err.message : "").toMatch(/HTTP 202 .*blocking automated audits/);
+  });
+
   it("skips agents that cannot finish inside the time budget (AGT-06) and says so", async () => {
     const tight = () => parseRulebook(approvedRulebookTextWith("run_time_budget_seconds: 50", "run_time_budget_seconds: 5"), NOW);
     const payloads: LLMRequest[] = [];
